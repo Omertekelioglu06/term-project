@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { migrateOnStart } from "@/lib/db.js";
 import "./globals.css";
 
 export const dynamic = "force-dynamic";
@@ -8,7 +9,8 @@ export const metadata = {
   description: "Gereksinim, sprint ve test takibi",
 };
 
-export default function RootLayout({ children }) {
+export default async function RootLayout({ children }) {
+  await migrateOnStart();
   return (
     <html lang="tr">
       <body>
