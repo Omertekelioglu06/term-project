@@ -104,7 +104,7 @@ npm.cmd test
 
 Yayın adresi: [https://ceng413-230212018.okan-uni.atptech.services](https://ceng413-230212018.okan-uni.atptech.services)
 
-Servis `ceng413-230212018-web`. PostgreSQL ve Redis platform bileşenlerinden `DATABASE_URL` ve `REDIS_URL` olarak bağlanır; bu adresler repoya yazılmaz. `MIGRATE_ON_START=true` yalnızca uygulanmamış migration dosyalarını çalıştırır. Çalışan sürüm `20261217.3`, imaj commit'i [`94386a3`](https://github.com/Omertekelioglu06/term-project/commit/94386a32766ffd3fb742f10f40537b39e1b8dc16). Giriş kapısı bu sürümde yok; kod `main` dalında, yayın sonraki derlemeyi bekliyor.
+Servis `ceng413-230212018-web`. PostgreSQL ve Redis platform bileşenlerinden `DATABASE_URL` ve `REDIS_URL` olarak bağlanır; bu adresler repoya yazılmaz. `MIGRATE_ON_START=true` yalnızca uygulanmamış migration dosyalarını çalıştırır. Çalışan sürüm `20261217.4`, imaj commit'i [`0e82237`](https://github.com/Omertekelioglu06/term-project/commit/0e8223779eb6f8217148886d25888ccdb8684e7b). Sayfalar giriş ister. Kullanıcı adı ve şifre repoda yoktur. `/healthz` ve `/readyz` açık kalır.
 
 ## Docker imajı
 
