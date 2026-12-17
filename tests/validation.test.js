@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
+import { parseResultExplanation } from "../lib/tracking-validation.js";
 import {
   compareEpics,
   normalizeProjectView,
@@ -38,6 +39,13 @@ test("archived flag accepts only booleans", () => {
   assert.equal(parseArchivedFlag("true"), true);
   assert.equal(parseArchivedFlag(false), false);
   assert.throws(() => parseArchivedFlag("yes"), (error) => error.code === "VALIDATION");
+});
+
+test("passed and failed results require a reason", () => {
+  assert.equal(parseResultExplanation("  Red beklenen sonuçtu.  ", "passed"), "Red beklenen sonuçtu.");
+  assert.equal(parseResultExplanation("  ", "not_run"), "");
+  assert.throws(() => parseResultExplanation("", "failed"), (error) => error.details.explanation.includes("nedenini"));
+  assert.throws(() => parseResultExplanation("a".repeat(4001), "passed"), (error) => error.details.explanation.includes("4000"));
 });
 
 test("uuid and project view are validated", () => {

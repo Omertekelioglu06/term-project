@@ -50,21 +50,32 @@ test(
       const firstRunId = await runs.startRun(library.id, scenarioId);
       const firstRun = await runs.getRun(library.id, firstRunId);
       await runs.saveRunResults(library.id, firstRunId, [
-        { stepId: firstRun.steps[0].id, result: "failed", actualResult: "Stok değişmedi" },
+        { stepId: firstRun.steps[0].id, result: "failed", actualResult: "Stok değişmedi", explanation: "Beklenen stok azalması olmadı." },
         { stepId: firstRun.steps[1].id, result: "not_run", actualResult: "" },
       ]);
       assert.equal((await requirements.getRequirement(library.id, requirementId)).status, "failed");
 
       const secondRunId = await runs.startRun(library.id, scenarioId);
       const secondRun = await runs.getRun(library.id, secondRunId);
+      await assert.rejects(
+        () => runs.saveRunResults(library.id, secondRunId, secondRun.steps.map((step) => ({
+          stepId: step.id,
+          result: "passed",
+          actualResult: "Oldu",
+        }))),
+        (error) => error.code === "VALIDATION",
+      );
       await runs.saveRunResults(library.id, secondRunId, secondRun.steps.map((step) => ({
         stepId: step.id,
         result: "passed",
         actualResult: "Oldu",
+        explanation: "Beklenen sonuç gerçekleşti.",
       })));
       assert.equal((await requirements.getRequirement(library.id, requirementId)).status, "verified");
       const preserved = await runs.getRun(library.id, firstRunId);
       assert.equal(preserved.status, "failed");
+      assert.equal(preserved.steps[0].explanation, "Beklenen stok azalması olmadı.");
+      assert.equal((await runs.getRun(library.id, secondRunId)).steps[0].explanation, "Beklenen sonuç gerçekleşti.");
       assert.ok(preserved.completedAt);
       assert.equal(preserved.steps[0].instruction, "Ödünç ver");
 

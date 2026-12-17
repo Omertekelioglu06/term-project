@@ -38,13 +38,14 @@ export default async function RunPage({ params }) {
                   <p>{step.instruction}</p>
                   <p className="meta">Beklenen: {step.expectedResult}</p>
                   <p>Gerçekleşen: {step.actualResult || "—"}</p>
+                  <p>Açıklama: {step.explanation || "—"}</p>
                 </div>
               </li>
             ))}
           </ol>
         ) : (
           <RunForm
-            key={`${run.updatedAt}:${run.status}:${run.steps.map((step) => `${step.result}:${step.actualResult}`).join("|")}`}
+            key={`${run.updatedAt}:${run.status}:${run.steps.map((step) => `${step.result}:${step.actualResult}:${step.explanation}`).join("|")}`}
             action={saveRunAction}
             projectId={project.id}
             run={run}

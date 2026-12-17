@@ -11,6 +11,7 @@ export function RunForm({ action, projectId, run }) {
       <input type="hidden" name="runId" value={run.id} />
       <input type="hidden" name="requirementId" value={run.requirementId} />
       {state?.error ? <p className="alert" role="alert">{state.error}</p> : null}
+      <p className="note">Passed, gerçekleşen sonuç beklenenle uyduğunda yazılır. İşlem reddedilse bile red beklenen sonuçsa adım Passed olur. Failed, beklenen sonuç gerçekleşmediğinde yazılır.</p>
       {run.steps.map((step) => (
         <fieldset className="panel" key={step.id}>
           <input type="hidden" name="stepId" value={step.id} />
@@ -28,6 +29,10 @@ export function RunForm({ action, projectId, run }) {
           <label>
             Gerçekleşen sonuç
             <textarea name={`actual:${step.id}`} rows={2} maxLength={4000} defaultValue={step.actualResult} />
+          </label>
+          <label>
+            Açıklama
+            <textarea name={`explanation:${step.id}`} rows={2} maxLength={4000} defaultValue={step.explanation} placeholder="Neden Passed veya neden Failed?" />
           </label>
         </fieldset>
       ))}

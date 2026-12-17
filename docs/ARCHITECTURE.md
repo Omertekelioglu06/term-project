@@ -16,6 +16,6 @@ Uygulama diske kalıcı dosya yazmaz. `PORT` yoksa 8080 dinler. İmaj `Dockerfil
 - `sprints` — proje, ad, hedef, tarihler, Planned/Active/Completed
 - `sprint_requirements` — sprint ve gereksinim çifti, tekil
 - `test_runs` — senaryo, sürümler, başlık kopyası, durum, başlangıç, tamamlanma
-- `test_run_steps` — adım kopyası, sonuç, gerçekleşen sonuç
+- `test_run_steps` — adım kopyası, sonuç, gerçekleşen sonuç, neden Passed veya Failed. Passed ve Failed kaydında açıklama zorunludur. Not Run açıklamasız kalabilir. Eski satırlar boş açıklamayla durur.
 
 Silme yoktur. Alt kayıtlar yabancı anahtarla bağlanır. Başka projenin gereksinimi sprinte yazılmaz.
