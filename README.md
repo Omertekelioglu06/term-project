@@ -102,9 +102,9 @@ npm.cmd test
 
 ## VibeHub
 
-Yayın adresi: https://ceng413-230212018.okan-uni.atptech.services
+Yayın adresi: [https://ceng413-230212018.okan-uni.atptech.services](https://ceng413-230212018.okan-uni.atptech.services)
 
-Servis `ceng413-230212018-web`. PostgreSQL ve Redis platform bileşenlerinden `DATABASE_URL` ve `REDIS_URL` olarak bağlanır; bu adresler repoya yazılmaz. `MIGRATE_ON_START=true` yalnızca uygulanmamış migration dosyalarını çalıştırır. Sürüm `20261217.2`, imaj commit'i `a760993dc663396bc1d1448d49545bf603cce930`.
+Servis `ceng413-230212018-web`. PostgreSQL ve Redis platform bileşenlerinden `DATABASE_URL` ve `REDIS_URL` olarak bağlanır; bu adresler repoya yazılmaz. `MIGRATE_ON_START=true` yalnızca uygulanmamış migration dosyalarını çalıştırır. Çalışan sürüm `20261217.3`, imaj commit'i [`94386a3`](https://github.com/Omertekelioglu06/term-project/commit/94386a32766ffd3fb742f10f40537b39e1b8dc16). Giriş kapısı bu sürümde yok; kod `main` dalında, yayın sonraki derlemeyi bekliyor.
 
 ## Docker imajı
 
