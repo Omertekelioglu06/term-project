@@ -63,3 +63,13 @@ Sprint panosundaki düz form, sunucu eylemine `FormData` nesnesini ilk argüman 
 - `npm.cmd run db:seed` iki kez çalıştı. İkincide proje, epic, sprint, 3 gereksinim ve 5 senaryo duran kayıt olarak sayıldı; yeni satır eklenmedi.
 - Tarayıcı: sprint ilk açılışta 3 gereksinim Waiting for tests. Redis konteyneri durunca pano aynı sayıları PostgreSQL'den gösterdi. TC-LIB-01'in ilk üç adımı Passed, son adımı Failed oldu; çalıştırma ve FR-LIB-01 Failed, pano Failed 1 ve sprint Active kaldı. İkinci çalıştırma tamamen Passed olunca FR-LIB-01 Waiting for tests kaldı çünkü TC-LIB-02 henüz yoktu. TC-LIB-02 Passed olunca FR-LIB-01 Verified oldu. TC-LIB-03, 04 ve 05 aynı sunucu fonksiyonuyla simüle Passed kaydedildi. Pano Verified 3, Failed 0, sprint Active. İlk Failed çalıştırma ve “kitap hâlâ müsait” metni duruyor. Epic arşivlenip geri alındı; proje açıklaması kaydedildi.
 - `npm install` hâlâ 1 orta ve 1 yüksek bağımlılık uyarısı veriyor. Sürümler zorla değiştirilmedi.
+
+## Bağımlılık ve derleme uyarısı
+
+17 Aralık 2026. `npm audit` iki bulgu gösterdi: PostCSS 8.4.31 üzerindeki yüksek ve orta kayıtlar, Next 15.5.31 üzerinden geliyordu. `npm audit fix` bunları yalnızca Next 16.5.3 major yükseltmesiyle kapatıyordu. `--force` kullanılmadı. `package.json` içinde PostCSS 8.5.35 override edildi. Sonraki `npm audit` 0 bulgu yazdı.
+
+`instrumentation.js` uyarısı, kapatma dosyasının değişken `import()` ifadesinden geliyordu. Yol sabitlendi ve webpack'in bu dosyayı paketlememesi istendi. `npm.cmd run build` uyarı vermeden bitti.
+
+- `npm.cmd test`: 19 geçti, 0 kaldı.
+- `npm.cmd run lint`: ESLint hatası yok.
+- `docker build -t term-project:local .`: imaj kullanıcısı `node`. PostgreSQL ayaktayken `/healthz` 200 ve `/readyz` 200. Smoke konteyneri silindi.
