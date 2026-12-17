@@ -77,3 +77,5 @@ Sprint panosundaki düz form, sunucu eylemine `FormData` nesnesini ilk argüman 
 ## Yayın öncesi düzeltme
 
 17 Aralık 2026. Standalone imaj `scripts/migrate.js` içeriyordu ama `db/migrations` SQL dosyalarını içermiyordu. Dockerfile bu klasörü imaja kopyalıyor. Migration oturumu `pg_advisory_lock(413018)` alıyor; ikinci açılış aynı kilidi bekler. `npm.cmd test` 19 geçti. Yeni imajda üç SQL dosyası vardı. Kullanıcı `node`. PostgreSQL bağlıyken `/healthz` ve `/readyz` 200.
+
+VibeHub build `vibehub-build-d2ccec63-927652` imaj taramasında durdu. Yüksek ve kritik bulgular çalışma imajındaki npm CLI altındaydı. Uygulama `node server.js` ile açıldığı için runner aşamasında npm silindi. BusyBox `1.38.0-r9` orta bulgusu `1.38.0-r10` sürümüne yükseltildi. SBOM adımı tarama durunca 143 ile kesildi; ayrı bir bulgu logu yoktu. Taramalar kapatılmadı. Yeni yerel imajda npm yok, `/healthz` ve `/readyz` 200.

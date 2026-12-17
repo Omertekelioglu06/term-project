@@ -20,6 +20,10 @@ COPY --from=build /app/public ./public
 COPY --from=build --chown=node:node /app/.next/standalone ./
 COPY --from=build --chown=node:node /app/.next/static ./.next/static
 COPY --from=build --chown=node:node /app/db/migrations ./db/migrations
+USER root
+RUN apk update \
+  && apk upgrade --no-cache busybox ssl_client \
+  && rm -rf /usr/local/lib/node_modules/npm /usr/local/bin/npm /usr/local/bin/npx
 USER node
 EXPOSE 8080
 CMD ["node", "server.js"]
