@@ -100,6 +100,12 @@ npm.cmd test
 - PowerShell: `npm.cmd run build`
 - GitHub Actions `.github/workflows/ci.yml` push ve pull request üzerinde `npm test` çalıştırır. PostgreSQL ve Redis servis olarak açılır. Güvenlik taraması bu testin yerine geçmez.
 
+## VibeHub
+
+Yayın adresi: https://ceng413-230212018.okan-uni.atptech.services
+
+Servis `ceng413-230212018-web`. PostgreSQL ve Redis platform bileşenlerinden `DATABASE_URL` ve `REDIS_URL` olarak bağlanır; bu adresler repoya yazılmaz. `MIGRATE_ON_START=true` yalnızca uygulanmamış migration dosyalarını çalıştırır. Sürüm `20261217.2`, imaj commit'i `a760993dc663396bc1d1448d49545bf603cce930`.
+
 ## Docker imajı
 
 `Dockerfile` üç aşamalıdır, `node:22.24.0-alpine` kullanır, `node` kullanıcısı ile çalışır ve `8080` portunu açar. `DATABASE_URL` imaja yazılmaz.
