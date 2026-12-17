@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { logoutAction } from "@/lib/auth-actions";
 import { migrateOnStart } from "@/lib/db.js";
 import "./globals.css";
 
@@ -18,8 +19,11 @@ export default async function RootLayout({ children }) {
           <Link className="brand" href="/projects">
             Takip
           </Link>
-          <nav>
+          <nav className="cluster">
             <Link href="/projects">Projeler</Link>
+            <form action={logoutAction}>
+              <button className="secondary" type="submit">Çıkış</button>
+            </form>
           </nav>
         </header>
         <main className="shell">{children}</main>

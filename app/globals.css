@@ -168,7 +168,80 @@ input, textarea, select {
 .row-actions form { margin: 0; }
 button.small, .button.small { padding: 0.35rem 0.7rem; }
 
+.gate {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  display: grid;
+  place-items: center;
+  overflow: auto;
+  color: #f6efe4;
+  background:
+    radial-gradient(circle at 18% 18%, rgba(212, 168, 92, 0.35), transparent 24rem),
+    radial-gradient(circle at 82% 80%, rgba(31, 107, 74, 0.45), transparent 26rem),
+    #14110e;
+}
+
+.gate-glow, .gate-grid { position: absolute; inset: 0; pointer-events: none; }
+.gate-grid {
+  background-image:
+    linear-gradient(rgba(246, 239, 228, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(246, 239, 228, 0.05) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(circle at center, black, transparent 75%);
+}
+.gate-glow {
+  background: linear-gradient(115deg, transparent 30%, rgba(255, 226, 166, 0.14), transparent 62%);
+  animation: gate-sheen 9s ease-in-out infinite;
+}
+
+.gate-layout {
+  position: relative;
+  width: min(980px, calc(100% - 2rem));
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 2rem;
+  align-items: center;
+}
+
+.gate-copy h1 {
+  font-size: clamp(4.2rem, 10vw, 7rem);
+  letter-spacing: -0.04em;
+  margin: 0.2rem 0 0.6rem;
+}
+.gate-copy p { max-width: 28rem; font-size: 1.15rem; color: #eadfcf; }
+.gate-copy .eyebrow { color: #e7c98a; }
+.gate-pills { display: flex; gap: 0.5rem; flex-wrap: wrap; padding: 0; margin: 1.4rem 0 0; list-style: none; }
+.gate-pills li {
+  border: 1px solid rgba(231, 201, 138, 0.45);
+  border-radius: 999px;
+  padding: 0.35rem 0.75rem;
+  color: #f3e2bc;
+  letter-spacing: 0.04em;
+}
+
+.gate-card {
+  display: grid;
+  gap: 0.9rem;
+  background: rgba(251, 247, 240, 0.96);
+  color: var(--ink);
+  border: 1px solid rgba(231, 201, 138, 0.7);
+  border-radius: 28px;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.35);
+  padding: 1.4rem;
+}
+.gate-card h2 { font-size: 2rem; margin-bottom: 0.4rem; }
+.gate-card .lede { margin-top: 0; }
+.gate-card button { justify-content: center; width: 100%; margin-top: 0.2rem; }
+
+@keyframes gate-sheen {
+  0%, 100% { transform: translateX(-12%); }
+  50% { transform: translateX(12%); }
+}
+
 @media (max-width: 700px) {
   .page-header, .list li, .topbar { align-items: stretch; flex-direction: column; }
   h1 { font-size: 2rem; }
+  .gate-layout { grid-template-columns: 1fr; padding: 1.5rem 0; }
+  .gate-copy h1 { font-size: 4rem; }
 }
