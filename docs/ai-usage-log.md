@@ -1,0 +1,65 @@
+# AI kullanım günlüğü
+
+17 Aralık 2026. Kod asistanı, istenen ilk sürümü `C:\Users\bhtyr\term-project` içinde hazırladı. Commit, push, VibeHub ayarı, build veya deploy yapılmadı.
+
+## Okunan kaynak
+
+- VibeHub `nextjs-15` dağıtım yönergesi. Mevcut servis portu 8080 olduğu için uygulama ve `EXPOSE` 8080 bırakıldı. `/healthz` ve `/readyz` eklendi. İstenen `/api/health` ve `/api/ready` de aynı kontrollere bağlandı.
+- Depoda yalnızca `# CENG413 Term Project` başlıklı `README.md` vardı. `.vibehub` uydurulmadı.
+
+## Ortam
+
+- Bilgisayarda Node.js PATH üzerinde yoktu. Kontroller için Node.js 22.24.0 geçici indirildi; sisteme kalıcı kurulmadı.
+- Docker Desktop kapalıydı, test için açıldı.
+- Tek kullanımlık PostgreSQL `postgres:16.10-alpine`, `127.0.0.1:54329`, veritabanı `termproject_test`. Migration yalnızca bu yerel hedefe test tarafından uygulandı. Konteyner sonra silindi.
+
+## Yapılan düzeltmeler
+
+- İlk `npm test` üç yerde kaldı: öncelik sırası düşükten başlıyordu, bir assertion `true` dönmüyordu, `node --test` klasör yolunu çalıştırmıyordu. Öncelik sırası kritik → düşük olacak şekilde düzeltildi. İkinci çalıştırmada 14 test geçti.
+- Production build bir kez `align-items: end` için autoprefixer uyarısı verdi. `flex-end` yapıldı. Sonraki build uyarı vermeden bitti.
+
+## Kontroller
+
+- `npm test`: 14 geçti, 0 kaldı. Entegrasyon testi proje, arşiv ve epic kayıtlarını geçici veritabanında denedi.
+- `npm run lint`: ESLint uyarısı veya hatası yok. `next lint` komutunun Next.js 16'da kalkacağına dair bilgilendirme yazdı.
+- `npm run build`: Next.js 15.5.31, başarılı.
+- `docker build -t term-project:local .`: başarılı. İmaj kullanıcısı `node`, açık port `8080`.
+- İmaj DATABASE_URL olmadan çalıştırıldı: `/healthz` ve `/api/health` 200, `/readyz` ve `/api/ready` 503, proje sayfası veritabanı eksikliğini gösterdi. Smoke konteyneri silindi.
+- `npm install` 1 orta ve 1 yüksek bağımlılık uyarısı yazdı. Sürümler zorla değiştirilmedi.
+
+## İkinci sürüm
+
+17 Aralık 2026. Aynı klasörde gereksinim, test senaryosu, sprint, test çalıştırması ve sprint panosu eklendi. Yeni şema `db/migrations/002_requirements_tests_sprints.sql` dosyasıdır. `001` değiştirilmedi. Migration yerel `termproject` veritabanına uygulandı; mevcut proje ve epic satırları silinmedi. Commit, push veya deploy yapılmadı.
+
+Durum hesabı `lib/status.js` içindedir. Ürün kararları `PRODUCT.md` dosyasına yazıldı: güncel sonuç son başlatılan çalıştırmadır; gereksinim veya senaryo sürümü değişince eski Passed ve eski Failed güncel sayılmaz; geçmiş satır durur.
+
+## İkinci sürümde düzeltilen hata
+
+Sprint panosundaki düz form, sunucu eylemine `FormData` nesnesini ilk argüman olarak verir. Eylem ikinci argümanı okuyordu ve `get` çağrısı düşüyordu. İmza tek `formData` argümanına çekildi. Aynı ekleme yeniden denendi ve gereksinim panoda göründü.
+
+## İkinci sürüm kontrolleri
+
+- `npm.cmd test`: 16 geçti, 0 kaldı. Kayıt testleri yalnızca adı `_test` ile biten veritabanında çalıştı.
+- `npm.cmd run lint`: ESLint uyarısı veya hatası yok. `next lint` komutunun Next.js 16'da kalkacağına dair bilgilendirme yine yazdı.
+- `npm.cmd run build`: Next.js 15.5.31, başarılı. Build öncesi 8080 üzerindeki geliştirme sunucusu durduruldu; build bitince yeniden açıldı.
+- Tarayıcı: Kütüphane Yönetim Sistemi, Kitap ödünç alma, gereksinim ve kabul kriteri, iki sıralı adım, sprint, başarısız çalıştırma. Test, gereksinim ve pano Failed oldu. Yeni çalıştırmada iki adım da Passed oldu. Pano Verified oldu. İlk çalıştırma Failed ve kendi adım metniyle durdu.
+
+## Üçüncü tur
+
+17 Aralık 2026. Epic arşivi, senaryo ön koşulu, çalıştırma tamamlanma zamanı, Redis önbelleği ve kütüphane demo tohumu eklendi. `001` ve `002` migration dosyaları değiştirilmedi. `003_epic_archive_and_run_times.sql` yerel `termproject` veritabanına uygulandı. Mevcut proje ve epic satırları silinmedi.
+
+## Gözlenen hata ve düzeltme
+
+- Sprint panosundaki düz form bir önceki turda düzeltilmişti.
+- `redis` 6 paketi Next geliştirme derleyicisinde `stream` modülünü bulamadı. Kapatma kodu `lib/shutdown.js` içine alındı ve `redis` sunucu paketinin dışında bırakıldı. Sonraki production build uyarı vermeden bitti.
+- İlk test çalıştırması Redis bağlantısı açık kaldığı için süreç kapanmadı. Testlerin `finally` bloğu önbellek istemcisini kapatıyor.
+
+## Kontroller
+
+- `npm.cmd test`: 19 geçti, 0 kaldı. Önbellek testi isabet, silme sonrası yeniden okuma ve kapalı Redis kapısında yükleyicinin PostgreSQL yoluna dönmesini denedi.
+- `npm.cmd run lint`: ESLint hatası yok. `next lint` kalkacağına dair bilgilendirme yine yazdı.
+- `npm.cmd run build`: Next.js 15.5.31, son çalıştırma uyarısız başarılı.
+- `docker build -t term-project:local .`: imaj kullanıcısı `node`, açık port `8080`. `/healthz` 200, PostgreSQL ayaktayken `/readyz` 200. Smoke konteyneri silindi.
+- `npm.cmd run db:seed` iki kez çalıştı. İkincide proje, epic, sprint, 3 gereksinim ve 5 senaryo duran kayıt olarak sayıldı; yeni satır eklenmedi.
+- Tarayıcı: sprint ilk açılışta 3 gereksinim Waiting for tests. Redis konteyneri durunca pano aynı sayıları PostgreSQL'den gösterdi. TC-LIB-01'in ilk üç adımı Passed, son adımı Failed oldu; çalıştırma ve FR-LIB-01 Failed, pano Failed 1 ve sprint Active kaldı. İkinci çalıştırma tamamen Passed olunca FR-LIB-01 Waiting for tests kaldı çünkü TC-LIB-02 henüz yoktu. TC-LIB-02 Passed olunca FR-LIB-01 Verified oldu. TC-LIB-03, 04 ve 05 aynı sunucu fonksiyonuyla simüle Passed kaydedildi. Pano Verified 3, Failed 0, sprint Active. İlk Failed çalıştırma ve “kitap hâlâ müsait” metni duruyor. Epic arşivlenip geri alındı; proje açıklaması kaydedildi.
+- `npm install` hâlâ 1 orta ve 1 yüksek bağımlılık uyarısı veriyor. Sürümler zorla değiştirilmedi.

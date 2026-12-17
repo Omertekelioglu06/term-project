@@ -1,0 +1,21 @@
+# Mimari
+
+Tek Next.js uygulaması. Sayfalar `app/`, form eylemleri `lib/actions.js` ve `lib/tracking-actions.js`, kayıt kuralları `lib/*.js`, şema `db/migrations`.
+
+Kalıcı veri PostgreSQL'dedir. Redis proje özeti ve sprint panosunu 30 saniye tutar. Anahtarlar `lib/cache.js` içindedir. Yazma işlemi commit olduktan sonra `lib/invalidate.js` ilgili anahtarları siler. Redis kapalıysa okuma PostgreSQL'e döner ve yazma devam eder. `/readyz` yalnızca PostgreSQL'e bakar.
+
+Uygulama diske kalıcı dosya yazmaz. `PORT` yoksa 8080 dinler. İmaj `Dockerfile` içinde `node:22.24.0-alpine` ve `USER node` kullanır.
+
+## Veri
+
+- `projects` — ad, açıklama, `archived_at`
+- `epics` — proje, başlık, açıklama, öncelik, `archived_at`
+- `requirements` — epic, başlık, açıklama, kabul kriteri, `content_version`
+- `test_scenarios` — gereksinim, başlık, ön koşul, `definition_version`
+- `test_steps` — senaryo, sıra, işlem, beklenen sonuç
+- `sprints` — proje, ad, hedef, tarihler, Planned/Active/Completed
+- `sprint_requirements` — sprint ve gereksinim çifti, tekil
+- `test_runs` — senaryo, sürümler, başlık kopyası, durum, başlangıç, tamamlanma
+- `test_run_steps` — adım kopyası, sonuç, gerçekleşen sonuç
+
+Silme yoktur. Alt kayıtlar yabancı anahtarla bağlanır. Başka projenin gereksinimi sprinte yazılmaz.

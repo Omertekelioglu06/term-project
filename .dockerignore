@@ -1,0 +1,14 @@
+.git
+.github
+.env
+.env.*
+!.env.example
+node_modules
+.next
+out
+coverage
+npm-debug.log*
+tests
+docs
+*.md
+compose.yaml

@@ -1,1 +1,110 @@
 # CENG413 Term Project
+
+Gereksinim, sprint ve test takibi. Proje ve epic yönetimi, gereksinim, kabul kriteri, sıralı test adımı, sprint ve test çalıştırması vardır. Durumlar sunucuda hesaplanır. Kalıcı kayıt PostgreSQL'dedir. Redis yalnızca proje özeti ve sprint panosu için kısa ömürlü önbellektir.
+
+## Bilgisayarı yeniden açınca
+
+Bu bilgisayarda Node.js sistem PATH'inde yok. Kullanılan geçici kurulum:
+
+`C:\Users\bhtyr\AppData\Local\Temp\term-project-node\node-v22.24.0-win-x64`
+
+Bu klasör Windows Temp dizinindedir ve disk temizliği onu silebilir. `node.exe` yoksa Node.js 22 kurun ya da aynı sürümü yeniden indirin.
+
+PostgreSQL verisi kalıcı Docker volume'unda durur: `term-project_termproject_pg`. Konteyner bunu `/var/lib/postgresql/data` olarak bağlar. Yeniden başlatma volume'u silmez. `docker compose down -v` siler; onu çalıştırmayın. Redis'in volume'u yoktur; önbellek kapanınca silinir ve PostgreSQL'den yeniden kurulur.
+
+PowerShell'de:
+
+```powershell
+& "$env:LOCALAPPDATA\Programs\DockerDesktop\Docker Desktop.exe"
+cd C:\Users\bhtyr\term-project
+docker compose up -d
+$env:PATH = "C:\Users\bhtyr\AppData\Local\Temp\term-project-node\node-v22.24.0-win-x64;" + $env:PATH
+npm.cmd run dev
+```
+
+PowerShell'de `npm` yazmak `npm.ps1` dosyasını çalıştırır. Execution policy bu dosyayı engeller. `npm.cmd` aynı işi yapar; policy ayarını değiştirmeyin.
+
+Docker Desktop zaten açıksa ilk satır gerekmez. `docker compose up -d` PostgreSQL volume'unu kullanır ve Redis'i `127.0.0.1:6379` üzerinde açar. Redis internete açılmaz. `.env` içindeki `DATABASE_URL` yerel veritabanını gösterir: `127.0.0.1:5432`, veritabanı `termproject`. `REDIS_URL` yoksa veya Redis kapalıysa sayfalar PostgreSQL'den okunur. Uygulama `http://localhost:8080` adresindedir.
+
+Migration bu volume'a uygulanmış durumda. Yeniden çalıştırmak satır silmez; yalnızca bekleyen migration dosyasını uygular.
+
+## Yerel çalıştırma
+
+Node.js 22 ve npm gerekir. Bu bilgisayarda yukarıdaki geçici kurulumu PATH'e ekleyin. Aşağıdaki `npm` komutları bash içindir. PowerShell'de bunların yerine `npm.cmd` kullanın. Bağımlılıklar:
+
+```bash
+npm install
+```
+
+Geliştirme veritabanı için Docker:
+
+```bash
+docker compose up -d
+```
+
+Bu komut `postgres:16.10-alpine` imajını `localhost:5432` üzerinde, veritabanı `termproject`, kullanıcı ve parola `postgres` ile açar. Parola yalnızca yerel geliştirme içindir.
+
+`.env` yoksa `.env.example` dosyasını `.env` olarak kopyalayın. Bu çalışmadaki `.env` duruyor; üzerine yazmayın. Uygulama `DATABASE_URL` okur. Adres yoksa sayfalar kayıt yokmuş gibi görünmez; bağlantı eksikliğini yazar.
+
+Migration yalnızca yerel hostlara (`localhost`, `127.0.0.1`, `::1`) uygulanır. Başka bir geliştirme veritabanı kullanılacaksa önce hedefin geliştirme ortamı olduğunu doğrulayın, sonra host adını `MIGRATE_ALLOWED_HOSTS` içine yazın.
+
+```bash
+npm run db:migrate
+npm run dev
+npm run db:seed
+```
+
+`db:seed` yalnızca yerel veritabanına yazar. `Kütüphane Yönetim Sistemi` ve `Kitap ödünç alma` varsa onları yeniden oluşturmaz; eksik FR-LIB / TC-LIB kayıtlarını ve `Sprint 1 — Kitap ödünç alma` sprintini ekler. Mevcut metinleri ve test çalıştırmalarını değiştirmez. Sprint tarihi 2026-12-15 – 2026-12-21.
+
+Uygulama `http://localhost:8080` adresindedir. Port, VibeHub servisinin mevcut `8080` ayarı ile aynıdır.
+
+## Redis
+
+`REDIS_URL` yalnızca sunucuda okunur. Anahtarlar `takip:project:{id}:summary` ve `takip:sprint:{id}:board` biçimindedir. TTL 30 saniyedir. SQL işlemi commit olduktan sonra ilgili projenin özeti ve sprint panoları silinir. Redis hatası yazmayı durdurmaz. `/readyz` Redis'e bakmaz; yalnızca PostgreSQL `SELECT 1` yapar.
+
+VibeHub'da `MIGRATE_ON_START=true` açılışta bekleyen migration dosyalarını uygular. Komut satırındaki `npm run db:migrate` uzak hostu yine reddeder. Build sırasında veritabanı gerekmez.
+
+## Test
+
+Node.js yerleşik test çalıştırıcısı kullanılır.
+
+```bash
+npm test
+```
+
+Doğrulama testleri veritabanı istemez. Kayıt testleri `TEST_DATABASE_URL` ister. Veritabanı adının `_test` ile bitmesi zorunludur; test `projects` satırlarını ve onlara bağlı kayıtları siler. Geliştirme veritabanı `termproject` bu testte kullanılmaz. Ayrı veritabanı:
+
+```bash
+docker exec term-project-postgres-1 psql -U postgres -c "CREATE DATABASE termproject_test"
+```
+
+Konteyner adı `docker compose ps` çıktısına göre değişebilir. Sonra:
+
+```bash
+set TEST_DATABASE_URL=postgres://postgres:postgres@localhost:5432/termproject_test
+npm test
+```
+
+PowerShell'de:
+
+```powershell
+$env:TEST_DATABASE_URL = "postgres://postgres:postgres@localhost:5432/termproject_test"
+npm.cmd test
+```
+
+## Kontroller
+
+- `GET /healthz` ve `GET /api/health` uygulamanın ayakta olduğunu döner. Veritabanına bakmaz.
+- `GET /readyz` ve `GET /api/ready` veritabanına `SELECT 1` yapar. Bağlantı yoksa 503 döner.
+- PowerShell: `npm.cmd run lint`
+- PowerShell: `npm.cmd run build`
+- GitHub Actions `.github/workflows/ci.yml` push ve pull request üzerinde `npm test` çalıştırır. PostgreSQL ve Redis servis olarak açılır. Güvenlik taraması bu testin yerine geçmez.
+
+## Docker imajı
+
+`Dockerfile` üç aşamalıdır, `node:22.24.0-alpine` kullanır, `node` kullanıcısı ile çalışır ve `8080` portunu açar. `DATABASE_URL` imaja yazılmaz.
+
+```bash
+docker build -t term-project .
+docker run --rm -p 8080:8080 -e DATABASE_URL=postgres://postgres:postgres@host.docker.internal:5432/termproject term-project
+```
