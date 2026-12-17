@@ -19,6 +19,7 @@ ENV HOSTNAME=0.0.0.0
 COPY --from=build /app/public ./public
 COPY --from=build --chown=node:node /app/.next/standalone ./
 COPY --from=build --chown=node:node /app/.next/static ./.next/static
+COPY --from=build --chown=node:node /app/db/migrations ./db/migrations
 USER node
 EXPOSE 8080
 CMD ["node", "server.js"]

@@ -32,11 +32,14 @@ export function assertLocalDevDatabase(connectionString, options = {}) {
   return { host, database };
 }
 
+const MIGRATION_LOCK = 413018;
+
 export async function applyMigrations(connectionString, options = {}) {
   const target = assertLocalDevDatabase(connectionString, options);
   const pool = new pg.Pool({ connectionString });
   const client = await pool.connect();
   try {
+    await client.query("SELECT pg_advisory_lock($1)", [MIGRATION_LOCK]);
     await client.query(
       `CREATE TABLE IF NOT EXISTS schema_migrations (
          version TEXT PRIMARY KEY,
@@ -66,6 +69,11 @@ export async function applyMigrations(connectionString, options = {}) {
     }
     return { ...target, applied };
   } finally {
+    try {
+      await client.query("SELECT pg_advisory_unlock($1)", [MIGRATION_LOCK]);
+    } catch {
+      // Closing the session releases the lock if unlock itself fails.
+    }
     client.release();
     await pool.end();
   }

@@ -73,3 +73,7 @@ Sprint panosundaki düz form, sunucu eylemine `FormData` nesnesini ilk argüman 
 - `npm.cmd test`: 19 geçti, 0 kaldı.
 - `npm.cmd run lint`: ESLint hatası yok.
 - `docker build -t term-project:local .`: imaj kullanıcısı `node`. PostgreSQL ayaktayken `/healthz` 200 ve `/readyz` 200. Smoke konteyneri silindi.
+
+## Yayın öncesi düzeltme
+
+17 Aralık 2026. Standalone imaj `scripts/migrate.js` içeriyordu ama `db/migrations` SQL dosyalarını içermiyordu. Dockerfile bu klasörü imaja kopyalıyor. Migration oturumu `pg_advisory_lock(413018)` alıyor; ikinci açılış aynı kilidi bekler. `npm.cmd test` 19 geçti. Yeni imajda üç SQL dosyası vardı. Kullanıcı `node`. PostgreSQL bağlıyken `/healthz` ve `/readyz` 200.

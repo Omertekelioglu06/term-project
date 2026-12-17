@@ -62,7 +62,7 @@ Uygulama `http://localhost:8080` adresindedir. Port, VibeHub servisinin mevcut `
 
 `REDIS_URL` yalnızca sunucuda okunur. Anahtarlar `takip:project:{id}:summary` ve `takip:sprint:{id}:board` biçimindedir. TTL 30 saniyedir. SQL işlemi commit olduktan sonra ilgili projenin özeti ve sprint panoları silinir. Redis hatası yazmayı durdurmaz. `/readyz` Redis'e bakmaz; yalnızca PostgreSQL `SELECT 1` yapar.
 
-VibeHub'da `MIGRATE_ON_START=true` açılışta bekleyen migration dosyalarını uygular. Komut satırındaki `npm run db:migrate` uzak hostu yine reddeder. Build sırasında veritabanı gerekmez.
+VibeHub'da `MIGRATE_ON_START=true` açılışta bekleyen migration dosyalarını uygular. İmaj `db/migrations` klasörünü içerir. Eşzamanlı açılışlar PostgreSQL advisory lock ile sıraya girer; uygulanmış dosya yeniden çalışmaz. Komut satırındaki `npm run db:migrate` uzak hostu yine reddeder. Build sırasında veritabanı gerekmez.
 
 ## Test
 
