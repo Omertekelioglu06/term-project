@@ -1,10 +1,15 @@
 # Mimari
 
+## Proje sahipleri
+
+- 230212018 Ömer Yiğit Tekelioğlu
+- 260212330 Atilla Gel
+
 Tek Next.js uygulaması. Sayfalar `app/`, form eylemleri `lib/actions.js` ve `lib/tracking-actions.js`, kayıt kuralları `lib/*.js`, şema `db/migrations`.
 
 Kalıcı veri PostgreSQL'dedir. Redis proje özeti ve sprint panosunu 30 saniye tutar. Anahtarlar `lib/cache.js` içindedir. Yazma işlemi commit olduktan sonra `lib/invalidate.js` ilgili anahtarları siler. Redis kapalıysa okuma PostgreSQL'e döner ve yazma devam eder. `/readyz` yalnızca PostgreSQL'e bakar.
 
-Sayfalar oturum çerezi ister. `/login`, `/healthz` ve `/readyz` açıktır. Kullanıcı adı, şifre ve oturum anahtarı ortam değişkenindedir; depoya yazılmaz.
+Sayfalar oturum çerezi ister. `/login`, `/healthz`, `/readyz`, `/api/health` ve `/api/ready` açıktır. Kullanıcı adı, şifre ve oturum anahtarı ortam değişkenindedir; depoya yazılmaz. Üçünden biri yoksa giriş kapalı kalır. Oturum 12 saat sürer.
 
 Uygulama diske kalıcı dosya yazmaz. `PORT` yoksa 8080 dinler. İmaj `Dockerfile` içinde `node:22.24.0-alpine` ve `USER node` kullanır.
 

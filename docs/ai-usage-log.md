@@ -1,5 +1,10 @@
 # AI kullanım günlüğü
 
+## Proje sahipleri
+
+- 230212018 Ömer Yiğit Tekelioğlu
+- 260212330 Atilla Gel
+
 17 Aralık 2026. Kod asistanı, istenen ilk sürümü `C:\Users\bhtyr\term-project` içinde hazırladı. Commit, push, VibeHub ayarı, build veya deploy yapılmadı.
 
 ## Okunan kaynak
@@ -91,3 +96,9 @@ FR-LIB-01 altına TC-LIB-06 eklendi. İkinci adım Failed kaydedildi; gerçekle�
 Çalıştırma adımına “Açıklama” alanı eklendi. Etiket önce “Neden Passed veya Failed” idi. Alan proje, gereksinim ve pano sayfalarında yok; yalnız çalıştırma sayfasında. Release `20261217.3`, commit `94386a32766ffd3fb742f10f40537b39e1b8dc16`. İmaj taraması yüksek bulgu yazmadı. TC-LIB-06 açıklamaları yayın sayfasına kaydedildi. TC-LIB-04 çalıştırmasında 2. ve 3. adımın gerçekleşen sonucu ile üç adımın açıklaması boştu; simüle Passed metinleri kaydedildi. TC-LIB-01 iki çalıştırma, TC-LIB-02, TC-LIB-03 ve TC-LIB-05 içindeki boş gerçekleşen sonuç ve açıklama alanları da dolduruldu. Sonuçlar değişmedi.
 
 Siteye giriş kapısı eklendi. Kullanıcı adı, şifre ve oturum anahtarı kaynak koduna yazılmadı. `/healthz` ve `/readyz` açık kaldı. Passed, beklenen sonuç gerçekleşince yazılır; red beklenen sonuçsa işlem reddedilse de Passed olur. Failed, beklenen sonuç gerçekleşmeyince yazılır. Bu iki sonuç açıklamasız kaydedilemez. Not Run açıklamasız kalabilir. Eski satırlar boş açıklamayla durur.
+
+Giriş kapısı release `20261217.4` ile yayınlandı. İmaj commit'i `0e8223779eb6f8217148886d25888ccdb8684e7b`. İmaj taraması yüksek bulgu yazmadı. Yayın adresinde girişsiz `/projects` isteği `/login` adresine döndü. `/healthz` 200 kaldı.
+
+## Doküman düzeltmesi
+
+19 Aralık 2026. README, `PRODUCT.md` ve `docs/ARCHITECTURE.md` güncel koda göre düzeltildi. Proje sahipleri bu dosyaların başına yazıldı. README yerel giriş ayarını, tohumun `TC-LIB-01`–`TC-LIB-05` ile sınırlı olduğunu ve Açıklama alanını yazmıyordu. `PRODUCT.md` hâlâ giriş yok diyordu. Şifre dokümana yazılmadı. Bu düzeltme çalışan imajı değiştirmez.

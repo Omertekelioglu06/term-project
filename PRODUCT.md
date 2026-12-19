@@ -1,5 +1,10 @@
 # Takip
 
+## Proje sahipleri
+
+- 230212018 Ömer Yiğit Tekelioğlu
+- 260212330 Atilla Gel
+
 CENG413 dönem projesi için gereksinim, sprint ve test takip uygulaması. Kütüphane örneği bu uygulamanın içine giren bir projedir; ayrı bir ödünç alma sistemi değildir.
 
 ## Bu sürüm
@@ -14,6 +19,8 @@ CENG413 dönem projesi için gereksinim, sprint ve test takip uygulaması. Küt�
 - Sprint bir projenin altındadır. Ad, hedef, başlangıç ve bitiş tarihi vardır. Bitiş, başlangıçtan önce olamaz. Durum adları Planned, Active ve Completed. Bu adlar uygulama tercihidir.
 - Sprint yalnızca aynı projenin gereksinimlerini bağlar.
 - Her çalıştırma ayrı bir TestRun olur. Başlangıç ve, Passed veya Failed ise, tamamlanma zamanı durur. Adım sonuçları Not Run, Passed ve Failed olabilir.
+- Passed veya Failed adımda Açıklama zorunludur. Not Run açıklamasız kalabilir. Açıklama yalnızca çalıştırma sayfasındadır.
+- Passed, beklenen sonuç gerçekleşince yazılır. Red beklenen sonuçsa işlem reddedilse de Passed olur. Failed, beklenen sonuç gerçekleşmeyince yazılır.
 - Çalıştırma, testin ve adımların o andaki kopyasını saklar.
 - Sprint panosu gereksinimi, epic'ini, hesaplanan durumunu ve test özetini gösterir. Verified, Failed ve Waiting for tests sayılır.
 - Proje özeti ve sprint panosu Redis'te 30 saniye önbelleğe alınır. Commit sonrası bu anahtarlar silinir. Redis yoksa PostgreSQL okunur.
@@ -43,4 +50,10 @@ Hesap `lib/status.js` içindedir.
 - Aynı ada izin verilir. Bir projede birden fazla Active sprint olabilir.
 - Veritabanı yokken boş liste başarılı kayıt gibi gösterilmez.
 
-Giriş, rol, kanıt dosyası ve uygulama içi yapay zeka yoktur.
+## Giriş
+
+- Sayfalar oturum çerezi ister. `/login`, `/healthz`, `/readyz`, `/api/health` ve `/api/ready` açıktır.
+- Kullanıcı adı, şifre ve oturum anahtarı ortam değişkenindedir. Depoya yazılmaz.
+- Üç değişkenden biri yoksa giriş kapalı kalır. Yanlış bilgi sayfaları açmaz.
+- Oturum 12 saat sürer. Çıkış çerezi siler.
+- Rol, kanıt dosyası ve uygulama içi yapay zeka yoktur.
