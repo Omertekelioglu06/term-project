@@ -7,9 +7,11 @@
 
 Gereksinim, sprint ve test takibi. Proje ve epic yönetimi, gereksinim, kabul kriteri, sıralı test adımı, sprint ve test çalıştırması vardır. Durumlar sunucuda hesaplanır. Kalıcı kayıt PostgreSQL'dedir. Redis yalnızca proje özeti ve sprint panosu için kısa ömürlü önbellektir.
 
+Arayüz İngilizcedir. Sol menü proje seçilince epic, gereksinim, test ve sprint dallarını açar. Bir gereksinim veya onun testi açılınca o gereksinimin testleri altta görünür. Üstte Back, Forward, arama ve yazılı istek kutusu vardır. Arama proje, epic, gereksinim, test ve sprint adlarında geçer. Yazılı istek, örneğin `add sprint`, ilgili sayfayı veya oluşturma formunu açar. Bu kutu bir dil modeli çağırmaz.
+
 Sayfalar giriş ister. `/login`, `/healthz`, `/readyz`, `/api/health` ve `/api/ready` açıktır. Kullanıcı adı, şifre ve oturum anahtarı ortam değişkenindedir; depoya yazılmaz. Üçünden biri yoksa giriş kapalı kalır. Oturum çerezi 12 saat geçerlidir.
 
-Çalıştırma adımında sonuç Passed veya Failed ise **Açıklama** zorunludur. Not Run açıklamasız kalabilir. Açıklama yalnızca çalıştırma sayfasındadır. Sonuçlar kaydedilince sayfa senaryodaki geçmiş çalıştırma listesine döner.
+Çalıştırma adımında sonuç Passed veya Failed ise **Description** zorunludur. Not Run açıklamasız kalabilir. Açıklama yalnızca çalıştırma sayfasındadır. Sonuçlar kaydedilince sayfa senaryodaki geçmiş çalıştırma listesine döner.
 
 ## Bilgisayarı yeniden açınca
 
