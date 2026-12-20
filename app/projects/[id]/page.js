@@ -48,9 +48,24 @@ export default async function ProjectDetailPage({ params, searchParams }) {
           }
         />
         <p className="meta">Oluşturulma: {formatWhen(project.createdAt)}</p>
-        <p className="meta">
-          {summary.requirementCount} gereksinim · Verified {summary.counts.verified} · Failed {summary.counts.failed} · Waiting for tests {summary.counts.waiting_for_tests}
-        </p>
+        <div className="metric-grid">
+          <article className="metric metric-green">
+            <span>Gereksinim</span>
+            <strong>{summary.requirementCount}</strong>
+          </article>
+          <article className="metric metric-purple">
+            <span>Verified</span>
+            <strong>{summary.counts.verified}</strong>
+          </article>
+          <article className="metric metric-rose">
+            <span>Failed</span>
+            <strong>{summary.counts.failed}</strong>
+          </article>
+          <article className="metric metric-blue">
+            <span>Waiting for tests</span>
+            <strong>{summary.counts.waiting_for_tests}</strong>
+          </article>
+        </div>
         {archived ? (
           <p className="note">Bu proje arşivde. Epic eklenemez ve mevcut epicler değiştirilemez. Proje adı düzenlenebilir. Kayıtlar silinmez.</p>
         ) : null}

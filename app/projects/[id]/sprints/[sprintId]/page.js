@@ -24,10 +24,23 @@ export default async function SprintBoardPage({ params }) {
       <>
         <PageHeader eyebrow={project.name} title={board.sprint.name} lede={board.sprint.goal || "Hedef yok."} actions={<StatusBadge status={board.sprint.status} />} />
         <p className="meta">{board.sprint.startsOn} – {board.sprint.endsOn}. Sprint durumu test sonucundan bağımsızdır. Başarısız test sprinti Completed veya Failed yapmaz.</p>
-        <div className="counts">
-          <StatusBadge status="verified" /> <span>{board.counts.verified}</span>
-          <StatusBadge status="failed" /> <span>{board.counts.failed}</span>
-          <StatusBadge status="waiting_for_tests" /> <span>{board.counts.waiting_for_tests}</span>
+        <div className="metric-grid">
+          <article className="metric metric-plain">
+            <span>Gereksinim</span>
+            <strong>{board.items.length}</strong>
+          </article>
+          <article className="metric metric-green">
+            <span>Verified</span>
+            <strong>{board.counts.verified}</strong>
+          </article>
+          <article className="metric metric-rose">
+            <span>Failed</span>
+            <strong>{board.counts.failed}</strong>
+          </article>
+          <article className="metric metric-purple">
+            <span>Waiting for tests</span>
+            <strong>{board.counts.waiting_for_tests}</strong>
+          </article>
         </div>
         {board.items.length === 0 ? <p className="empty">Sprintte gereksinim yok.</p> : (
           <div className="card-grid">

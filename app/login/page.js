@@ -11,7 +11,7 @@ export default function LoginPage() {
         <section className="gate-copy">
           <p className="eyebrow">CENG413 · dönem takibi</p>
           <h1>Takip</h1>
-          <p>Gereksinim, sprint ve test aynı masada. Kapıdan sonrası kayıtların durduğu yer.</p>
+          <p>Gereksinim, sprint ve test aynı panoda. Kapıdan sonrası kayıtların durduğu yer.</p>
           <ul className="gate-pills">
             <li>Gereksinim</li>
             <li>Sprint</li>
