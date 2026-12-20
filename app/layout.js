@@ -3,6 +3,7 @@ import { Urbanist } from "next/font/google";
 import { BrandLogo } from "@/components/brand-logo";
 import { GuideBox } from "@/components/guide-box";
 import { SideNav } from "@/components/side-nav";
+import { WorkspaceChrome } from "@/components/workspace-chrome";
 import { logoutAction } from "@/lib/auth-actions";
 import { migrateOnStart } from "@/lib/db.js";
 import "./globals.css";
@@ -16,13 +17,13 @@ export const dynamic = "force-dynamic";
 
 export const metadata = {
   title: { default: "Takip", template: "%s · Takip" },
-  description: "Gereksinim, sprint ve test takibi",
+  description: "Requirement, sprint, and test tracking",
 };
 
 export default async function RootLayout({ children }) {
   await migrateOnStart();
   return (
-    <html lang="tr">
+    <html lang="en">
       <body className={urbanist.className}>
         <div className="app-frame">
           <aside className="sidebar">
@@ -32,10 +33,13 @@ export default async function RootLayout({ children }) {
             </Link>
             <SideNav />
             <form action={logoutAction}>
-              <button className="secondary" type="submit">Çıkış</button>
+              <button className="secondary" type="submit">Log out</button>
             </form>
           </aside>
-          <main className="shell">{children}</main>
+          <main className="shell">
+            <WorkspaceChrome />
+            {children}
+          </main>
           <GuideBox />
         </div>
       </body>

@@ -9,7 +9,7 @@ import { getProject } from "@/lib/projects";
 import { getRun } from "@/lib/runs";
 import { saveRunAction } from "@/lib/tracking-actions";
 
-export const metadata = { title: "Test çalıştırması" };
+export const metadata = { title: "Test run" };
 
 export default async function RunPage({ params }) {
   const { id, runId } = await params;
@@ -22,13 +22,13 @@ export default async function RunPage({ params }) {
         <PageHeader
           eyebrow={formatWhen(run.startedAt)}
           title={run.titleSnapshot}
-          lede="Adım metinleri bu çalıştırma başlarken kopyalandı. Sonraki senaryo değişiklikleri bu kaydı değiştirmez."
+          lede="Step text was copied when this run started. Later scenario changes do not rewrite this record."
           actions={<StatusBadge status={run.status} />}
         />
-        <p className="meta">Başlangıç: {formatWhen(run.startedAt)}. Tamamlanma: {run.completedAt ? formatWhen(run.completedAt) : "henüz yok"}.</p>
-        <p className="meta">Saklanan sürüm: gereksinim v{run.requirementVersion}, senaryo v{run.scenarioVersion}. Güncel sürüm: v{run.currentRequirementVersion} / v{run.currentScenarioVersion}.</p>
-        {stale ? <p className="note">Tanım bu çalıştırmadan sonra değişti. Sonuç geçmişte durur; güncel gereksinim durumu yeni bir çalıştırma ister.</p> : null}
-        <p><Link href={`/projects/${project.id}/scenarios/${run.scenarioId}`}>Senaryoya dön</Link></p>
+        <p className="meta">Start: {formatWhen(run.startedAt)}. Completed: {run.completedAt ? formatWhen(run.completedAt) : "not yet"}.</p>
+        <p className="meta">Stored version: requirement v{run.requirementVersion}, scenario v{run.scenarioVersion}. Current version: v{run.currentRequirementVersion} / v{run.currentScenarioVersion}.</p>
+        {stale ? <p className="note">The definition changed after this run. The result stays in history. The current requirement status needs a new run.</p> : null}
+        <p><Link href={`/projects/${project.id}/scenarios/${run.scenarioId}`}>Back to scenario</Link></p>
         {project.archivedAt ? (
           <ol className="list">
             {run.steps.map((step) => (
@@ -36,9 +36,9 @@ export default async function RunPage({ params }) {
                 <div>
                   <StatusBadge status={step.result} />
                   <p>{step.instruction}</p>
-                  <p className="meta">Beklenen: {step.expectedResult}</p>
-                  <p>Gerçekleşen: {step.actualResult || "—"}</p>
-                  <p>Açıklama: {step.explanation || "—"}</p>
+                  <p className="meta">Expected: {step.expectedResult}</p>
+                  <p>Actual: {step.actualResult || "—"}</p>
+                  <p>Description: {step.explanation || "—"}</p>
                 </div>
               </li>
             ))}

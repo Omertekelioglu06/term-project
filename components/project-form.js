@@ -14,17 +14,17 @@ export function ProjectForm({ action, project, submitLabel }) {
         </p>
       ) : null}
       <label>
-        Proje adı
+        Project name
         <input name="name" required maxLength={120} defaultValue={project?.name ?? ""} />
         {state?.details?.name ? <span className="field-error">{state.details.name}</span> : null}
       </label>
       <label>
-        Açıklama
+        Description
         <textarea name="description" rows={5} maxLength={4000} defaultValue={project?.description ?? ""} />
         {state?.details?.description ? <span className="field-error">{state.details.description}</span> : null}
       </label>
       <button type="submit" disabled={pending}>
-        {pending ? "Kaydediliyor…" : submitLabel}
+        {pending ? "Saving…" : submitLabel}
       </button>
     </form>
   );

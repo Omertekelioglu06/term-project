@@ -7,7 +7,7 @@ import { AppError } from "@/lib/errors";
 import { errorBody } from "@/lib/http";
 import { getProject } from "@/lib/projects";
 
-export const metadata = { title: "Epic düzenle" };
+export const metadata = { title: "Edit epic" };
 
 export default async function EditEpicPage({ params }) {
   const { id, epicId } = await params;
@@ -16,16 +16,16 @@ export default async function EditEpicPage({ params }) {
     if (project.archivedAt) {
       return (
         <>
-          <PageHeader title="Epic düzenle" lede={project.name} />
-          <p className="note">Arşivlenmiş projede epic değiştirilemez.</p>
+          <PageHeader title="Edit epic" lede={project.name} />
+          <p className="note">Epics cannot be changed in an archived project.</p>
         </>
       );
     }
     const epic = await getEpic(id, epicId);
     return (
       <>
-        <PageHeader title="Epic düzenle" lede={project.name} />
-        <EpicForm action={updateEpicAction} projectId={project.id} epic={epic} submitLabel="Epic kaydet" />
+        <PageHeader title="Edit epic" lede={project.name} />
+        <EpicForm action={updateEpicAction} projectId={project.id} epic={epic} submitLabel="Save epic" />
       </>
     );
   } catch (error) {

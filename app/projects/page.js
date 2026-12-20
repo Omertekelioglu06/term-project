@@ -4,7 +4,7 @@ import { listProjects } from "@/lib/projects";
 import { normalizeProjectView } from "@/lib/validation";
 import { DbAlert, PageHeader, ViewTabs } from "@/components/ui";
 
-export const metadata = { title: "Projeler" };
+export const metadata = { title: "Projects" };
 
 export default async function ProjectsPage({ searchParams }) {
   const params = await searchParams;
@@ -14,7 +14,7 @@ export default async function ProjectsPage({ searchParams }) {
   } catch (error) {
     return (
       <>
-        <PageHeader title="Projeler" lede="Aktif çalışmalar ve arşiv." />
+        <PageHeader title="Projects" lede="Active work and the archive." />
         <div className="alert" role="alert">
           {errorBody(error).body.error}
         </div>
@@ -28,7 +28,7 @@ export default async function ProjectsPage({ searchParams }) {
   } catch (error) {
     return (
       <>
-        <PageHeader title="Projeler" lede="Aktif çalışmalar ve arşiv." />
+        <PageHeader title="Projects" lede="Active work and the archive." />
         <DbAlert message={errorBody(error).body.error} />
       </>
     );
@@ -37,26 +37,26 @@ export default async function ProjectsPage({ searchParams }) {
   return (
     <>
       <PageHeader
-        title="Projeler"
-        lede="Aktif çalışmalar ve arşiv."
+        title="Projects"
+        lede="Active work and the archive."
         actions={
           <Link className="button" href="/projects/new">
-            Yeni proje
+            New project
           </Link>
         }
       />
       <ViewTabs view={view} />
       {projects.length === 0 ? (
-        <p className="empty">Bu görünümde proje yok.</p>
+        <p className="empty">No projects in this view.</p>
       ) : (
         <div className="card-grid">
           {projects.map((project) => (
             <Link className="card" key={project.id} href={`/projects/${project.id}`}>
               <h2>
                 {project.name}
-                {project.archivedAt ? <span className="badge archived-pill">Arşiv</span> : null}
+                {project.archivedAt ? <span className="badge archived-pill">Archive</span> : null}
               </h2>
-              <p>{project.description || "Açıklama yok."}</p>
+              <p>{project.description || "No description."}</p>
               <p className="meta">{project.epicCount} epic</p>
             </Link>
           ))}

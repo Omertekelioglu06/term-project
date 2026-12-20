@@ -27,7 +27,7 @@ test("project name and description length limits", () => {
 
 test("epic priority is explicit unless create default is requested", () => {
   assert.throws(() => parseEpicInput({ title: "Giriş" }), (error) => {
-    assert.equal(error.details.priority, "Öncelik seçilmelidir.");
+    assert.equal(error.details.priority, "Priority is required.");
     return true;
   });
   assert.equal(parseEpicInput({ title: "Giriş" }, { defaultPriority: true }).priority, "medium");
@@ -44,7 +44,7 @@ test("archived flag accepts only booleans", () => {
 test("passed and failed results require a reason", () => {
   assert.equal(parseResultExplanation("  Red beklenen sonuçtu.  ", "passed"), "Red beklenen sonuçtu.");
   assert.equal(parseResultExplanation("  ", "not_run"), "");
-  assert.throws(() => parseResultExplanation("", "failed"), (error) => error.details.explanation.includes("nedenini"));
+  assert.throws(() => parseResultExplanation("", "failed"), (error) => error.details.explanation.includes("Passed or Failed"));
   assert.throws(() => parseResultExplanation("a".repeat(4001), "passed"), (error) => error.details.explanation.includes("4000"));
 });
 

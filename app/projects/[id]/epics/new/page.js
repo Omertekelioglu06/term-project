@@ -6,7 +6,7 @@ import { AppError } from "@/lib/errors";
 import { errorBody } from "@/lib/http";
 import { getProject } from "@/lib/projects";
 
-export const metadata = { title: "Yeni epic" };
+export const metadata = { title: "New epic" };
 
 export default async function NewEpicPage({ params }) {
   const { id } = await params;
@@ -15,15 +15,15 @@ export default async function NewEpicPage({ params }) {
     if (project.archivedAt) {
       return (
         <>
-          <PageHeader title="Yeni epic" lede={project.name} />
-          <p className="note">Bu proje arşivde. Epic eklemek için önce projeyi arşivden çıkarın.</p>
+          <PageHeader title="New epic" lede={project.name} />
+          <p className="note">This project is archived. Unarchive it before adding an epic.</p>
         </>
       );
     }
     return (
       <>
-        <PageHeader title="Yeni epic" lede={project.name} />
-        <EpicForm action={createEpicAction} projectId={project.id} submitLabel="Epic oluştur" />
+        <PageHeader title="New epic" lede={project.name} />
+        <EpicForm action={createEpicAction} projectId={project.id} submitLabel="Create epic" />
       </>
     );
   } catch (error) {

@@ -11,30 +11,30 @@ export function SprintForm({ action, projectId, sprint, submitLabel }) {
       {sprint?.id ? <input type="hidden" name="sprintId" value={sprint.id} /> : null}
       {state?.error ? <p className="alert" role="alert">{state.error}</p> : null}
       <label>
-        Sprint adı
+        Sprint name
         <input name="name" required maxLength={120} defaultValue={sprint?.name ?? ""} />
       </label>
       <label>
-        Hedef
+        Goal
         <textarea name="goal" rows={3} maxLength={4000} defaultValue={sprint?.goal ?? ""} />
       </label>
       <label>
-        Başlangıç
+        Start
         <input name="startsOn" type="date" required defaultValue={sprint?.startsOn ?? ""} />
       </label>
       <label>
-        Bitiş
+        End
         <input name="endsOn" type="date" required defaultValue={sprint?.endsOn ?? ""} />
       </label>
       <label>
-        Durum
+        Status
         <select name="status" defaultValue={sprint?.status ?? "planned"}>
           {SPRINT_STATUSES.map((status) => (
             <option key={status} value={status}>{STATUS_LABELS[status]}</option>
           ))}
         </select>
       </label>
-      <button type="submit" disabled={pending}>{pending ? "Kaydediliyor…" : submitLabel}</button>
+      <button type="submit" disabled={pending}>{pending ? "Saving…" : submitLabel}</button>
     </form>
   );
 }

@@ -21,7 +21,7 @@ export function ArchiveForm({ action, projectId, epicId, archived }) {
         </p>
       ) : null}
       <button className={archived ? "button" : "button danger"} type="submit" disabled={pending}>
-        {pending ? "Kaydediliyor…" : archived ? "Arşivden çıkar" : "Arşivle"}
+        {pending ? "Saving…" : archived ? "Unarchive" : "Archive"}
       </button>
     </form>
   );

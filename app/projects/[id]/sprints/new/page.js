@@ -6,17 +6,17 @@ import { errorBody } from "@/lib/http";
 import { getProject } from "@/lib/projects";
 import { createSprintAction } from "@/lib/tracking-actions";
 
-export const metadata = { title: "Yeni sprint" };
+export const metadata = { title: "New sprint" };
 
 export default async function NewSprintPage({ params }) {
   const { id } = await params;
   try {
     const project = await getProject(id);
-    if (project.archivedAt) return <p className="note">Arşivdeki projeye sprint eklenemez.</p>;
+    if (project.archivedAt) return <p className="note">Sprints cannot be added to an archived project.</p>;
     return (
       <>
-        <PageHeader title="Yeni sprint" lede={project.name} />
-        <SprintForm action={createSprintAction} projectId={project.id} submitLabel="Sprint oluştur" />
+        <PageHeader title="New sprint" lede={project.name} />
+        <SprintForm action={createSprintAction} projectId={project.id} submitLabel="Create sprint" />
       </>
     );
   } catch (error) {

@@ -9,7 +9,7 @@ import { getProject } from "@/lib/projects";
 import { getRequirement } from "@/lib/requirements";
 import { createScenarioAction } from "@/lib/tracking-actions";
 
-export const metadata = { title: "Gereksinim" };
+export const metadata = { title: "Requirement" };
 
 export default async function RequirementDetailPage({ params }) {
   const { id, requirementId } = await params;
@@ -21,40 +21,40 @@ export default async function RequirementDetailPage({ params }) {
         <PageHeader
           eyebrow={requirement.epicTitle}
           title={requirement.title}
-          lede={requirement.description || "Açıklama yok."}
+          lede={requirement.description || "No description."}
           actions={project.archivedAt || requirement.epicArchivedAt ? <StatusBadge status={requirement.status} /> : (
             <>
               <StatusBadge status={requirement.status} />
-              <Link className="button secondary" href={`/projects/${project.id}/requirements/${requirement.id}/edit`}>Düzenle</Link>
+              <Link className="button secondary" href={`/projects/${project.id}/requirements/${requirement.id}/edit`}>Edit</Link>
             </>
           )}
         />
         <section className="panel">
-          <h2>Kabul kriterleri</h2>
-          <p>{requirement.acceptanceCriteria || "Kabul kriteri yok."}</p>
-          <p className="meta">İçerik sürümü {requirement.contentVersion}. Epic: {requirement.epicTitle}.</p>
-          {requirement.epicArchivedAt ? <p className="note">Epic arşivde. Gereksinim ve test içeriği değişmez; kayıtlar durur.</p> : null}
+          <h2>Acceptance criteria</h2>
+          <p>{requirement.acceptanceCriteria || "No acceptance criteria."}</p>
+          <p className="meta">Content version {requirement.contentVersion}. Epic: {requirement.epicTitle}.</p>
+          {requirement.epicArchivedAt ? <p className="note">This epic is archived. Requirement and test content stay unchanged. Records remain.</p> : null}
         </section>
         <section className="panel">
-          <h2>Sprintler</h2>
-          {requirement.sprints.length === 0 ? <p className="empty">Bu gereksinim bir sprintte değil.</p> : (
+          <h2>Sprints</h2>
+          {requirement.sprints.length === 0 ? <p className="empty">This requirement is not in a sprint.</p> : (
             <ul className="list">
               {requirement.sprints.map((sprint) => (
                 <li key={sprint.id}>
                   <div>
                     <StatusBadge status={sprint.status} />
                     <h3>{sprint.name}</h3>
-                    <p className="meta">{sprint.startsOn} – {sprint.endsOn}. Test durumu sprintte kopyalanmaz; panoda aynı güncel hesap görünür.</p>
+                    <p className="meta">{sprint.startsOn} – {sprint.endsOn}. Test status is not copied onto the sprint. The board shows the same current calculation.</p>
                   </div>
-                  <Link href={`/projects/${project.id}/sprints/${sprint.id}`}>Pano</Link>
+                  <Link href={`/projects/${project.id}/sprints/${sprint.id}`}>Board</Link>
                 </li>
               ))}
             </ul>
           )}
         </section>
         <section className="panel">
-          <h2>Bağlı testler</h2>
-          {requirement.tests.length === 0 ? <p className="empty">Bu gereksinime test bağlı değil. Verified sayılmaz.</p> : (
+          <h2>Linked tests</h2>
+          {requirement.tests.length === 0 ? <p className="empty">No test is linked to this requirement. It cannot be Verified.</p> : (
             <ul className="list">
               {requirement.tests.map((test) => (
                 <li key={test.id}>
@@ -62,7 +62,7 @@ export default async function RequirementDetailPage({ params }) {
                     <StatusBadge status={test.status === "waiting" ? "waiting_for_tests" : test.status} />
                     <h3>{test.title}</h3>
                   </div>
-                  <Link href={`/projects/${project.id}/scenarios/${test.id}`}>Aç</Link>
+                  <Link href={`/projects/${project.id}/scenarios/${test.id}`}>Open</Link>
                 </li>
               ))}
             </ul>
@@ -70,8 +70,8 @@ export default async function RequirementDetailPage({ params }) {
         </section>
         {project.archivedAt || requirement.epicArchivedAt ? null : (
           <section>
-            <h2>Yeni test senaryosu</h2>
-            <ScenarioForm action={createScenarioAction} projectId={project.id} requirementId={requirement.id} submitLabel="Senaryo oluştur" />
+            <h2>New test scenario</h2>
+            <ScenarioForm action={createScenarioAction} projectId={project.id} requirementId={requirement.id} submitLabel="Create scenario" />
           </section>
         )}
       </>

@@ -9,13 +9,13 @@ function projectIdFrom(pathname) {
 }
 
 function destination(text, projectId) {
-  const value = text.trim().toLocaleLowerCase("tr-TR");
+  const value = text.trim().toLocaleLowerCase("en-US");
   if (!value) return null;
-  if (value.includes("yeni proje")) return "/projects/new";
-  if (value.includes("proje")) return projectId ? `/projects/${projectId}` : "/projects";
+  if (value.includes("new project")) return "/projects/new";
+  if (value.includes("project")) return projectId ? `/projects/${projectId}` : "/projects";
   if (!projectId) return "/projects";
   if (value.includes("epic")) return `/projects/${projectId}#epics`;
-  if (value.includes("gereksinim")) return `/projects/${projectId}/requirements`;
+  if (value.includes("requirement")) return `/projects/${projectId}/requirements`;
   if (value.includes("test")) return `/projects/${projectId}/tests`;
   if (value.includes("sprint")) return `/projects/${projectId}/sprints`;
   return null;
@@ -45,11 +45,8 @@ export function GuideBox() {
     event.preventDefault();
     const href = destination(text, projectId);
     if (!href) {
-      setHint("Proje, epic, gereksinim, test veya sprint yaz.");
+      setHint("Write project, epic, requirement, test, or sprint.");
       return;
-    }
-    if (!projectId && href === "/projects" && !text.toLocaleLowerCase("tr-TR").includes("proje")) {
-      setHint("Önce bir proje seç. Sonra epic, gereksinim, test veya sprinte gidebilirsin.");
     }
     go(href);
   }
@@ -57,36 +54,36 @@ export function GuideBox() {
   return (
     <div className="guide">
       {open ? (
-        <section className="guide-panel" aria-label="Ne yapmak istiyorsun">
+        <section className="guide-panel" aria-label="What do you want to do">
           <div className="panel-head">
-            <h2>Ne yapmak istiyorsun?</h2>
-            <button className="small secondary" type="button" onClick={() => setOpen(false)}>Kapat</button>
+            <h2>What do you want to do?</h2>
+            <button className="small secondary" type="button" onClick={() => setOpen(false)}>Close</button>
           </div>
-          <p className="lede">Birini seç veya ne istediğini yaz. Kutu seni doğru adrese götürür.</p>
+          <p className="lede">Pick one or type the request. The box opens that page.</p>
           <div className="guide-actions">
-            <button type="button" onClick={() => go("/projects")}>Projeler</button>
-            <button type="button" className="secondary" onClick={() => go("/projects/new")}>Yeni proje</button>
+            <button type="button" onClick={() => go("/projects")}>Projects</button>
+            <button type="button" className="secondary" onClick={() => go("/projects/new")}>New project</button>
             {projectId ? (
               <>
-                <button type="button" className="secondary" onClick={() => go(`/projects/${projectId}#epics`)}>Epicler</button>
-                <button type="button" className="secondary" onClick={() => go(`/projects/${projectId}/requirements`)}>Gereksinimler</button>
-                <button type="button" className="secondary" onClick={() => go(`/projects/${projectId}/tests`)}>Testler</button>
-                <button type="button" className="secondary" onClick={() => go(`/projects/${projectId}/sprints`)}>Sprintler</button>
+                <button type="button" className="secondary" onClick={() => go(`/projects/${projectId}#epics`)}>Epics</button>
+                <button type="button" className="secondary" onClick={() => go(`/projects/${projectId}/requirements`)}>Requirements</button>
+                <button type="button" className="secondary" onClick={() => go(`/projects/${projectId}/tests`)}>Tests</button>
+                <button type="button" className="secondary" onClick={() => go(`/projects/${projectId}/sprints`)}>Sprints</button>
               </>
             ) : null}
           </div>
           <form className="guide-form" onSubmit={submit}>
             <label>
-              Ne yapmak istiyorsun
-              <input value={text} onChange={(event) => setText(event.target.value)} placeholder="ör. sprint panosu" />
+              What do you want to do
+              <input value={text} onChange={(event) => setText(event.target.value)} placeholder="sprint board" />
             </label>
-            <button type="submit">Git</button>
+            <button type="submit">Go</button>
           </form>
           {hint ? <p className="note">{hint}</p> : null}
         </section>
       ) : null}
       <button className="guide-toggle" type="button" onClick={() => setOpen((value) => !value)}>
-        Ne yapmak istiyorsun?
+        What do you want to do?
       </button>
     </div>
   );

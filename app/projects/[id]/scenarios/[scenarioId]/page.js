@@ -10,7 +10,7 @@ import { getProject } from "@/lib/projects";
 import { getScenario } from "@/lib/scenarios";
 import { addStepAction, copyScenarioAction, deleteStepAction, moveStepAction, startRunAction, updateScenarioAction, updateStepAction } from "@/lib/tracking-actions";
 
-export const metadata = { title: "Test senaryosu" };
+export const metadata = { title: "Test scenario" };
 
 export default async function ScenarioPage({ params }) {
   const { id, scenarioId } = await params;
@@ -23,66 +23,66 @@ export default async function ScenarioPage({ params }) {
         <PageHeader
           eyebrow={`${scenario.epicTitle} · ${scenario.requirementTitle}`}
           title={scenario.title}
-          lede={`Bu senaryo “${scenario.requirementTitle}” gereksinimini doğrular. Senaryo sürümü ${scenario.definitionVersion}. Gereksinim sürümü ${scenario.requirementVersion}.`}
+          lede={`This scenario checks “${scenario.requirementTitle}”. Scenario version ${scenario.definitionVersion}. Requirement version ${scenario.requirementVersion}.`}
           actions={archived ? null : (
             <form action={copyScenarioAction}>
               <input type="hidden" name="projectId" value={project.id} />
               <input type="hidden" name="scenarioId" value={scenario.id} />
-              <button className="button secondary" type="submit">Adımlarıyla kopyala</button>
+              <button className="button secondary" type="submit">Copy with steps</button>
             </form>
           )}
         />
         <section className="panel">
-          <h2>Geçmiş çalıştırmalar</h2>
-          {scenario.runs.length === 0 ? <p className="empty">Henüz çalıştırma yok.</p> : (
+          <h2>Run history</h2>
+          {scenario.runs.length === 0 ? <p className="empty">No runs yet.</p> : (
             <ul className="list">
               {scenario.runs.map((run) => (
                 <li key={run.id}>
                   <div>
                     <StatusBadge status={run.status} />
                     <p>{run.titleSnapshot}</p>
-                    <p className="meta">{formatWhen(run.startedAt)} · gereksinim v{run.requirementVersion} · senaryo v{run.scenarioVersion}</p>
+                    <p className="meta">{formatWhen(run.startedAt)} · requirement v{run.requirementVersion} · scenario v{run.scenarioVersion}</p>
                   </div>
-                  <Link href={`/projects/${project.id}/runs/${run.id}`}>Aç</Link>
+                  <Link href={`/projects/${project.id}/runs/${run.id}`}>Open</Link>
                 </li>
               ))}
             </ul>
           )}
         </section>
         <p><Link href={`/projects/${project.id}/requirements/${scenario.requirementId}`}>{scenario.requirementTitle}</Link></p>
-        {scenario.precondition ? <p className="note">Ön koşul: {scenario.precondition}</p> : null}
-        {archived ? null : <ScenarioForm action={updateScenarioAction} projectId={project.id} scenario={scenario} submitLabel="Senaryoyu kaydet" />}
+        {scenario.precondition ? <p className="note">Precondition: {scenario.precondition}</p> : null}
+        {archived ? null : <ScenarioForm action={updateScenarioAction} projectId={project.id} scenario={scenario} submitLabel="Save scenario" />}
         <section className="panel">
           <div className="panel-head">
-            <h2>Adımlar</h2>
+            <h2>Steps</h2>
             {archived || scenario.steps.length === 0 ? null : (
               <form action={startRunAction}>
                 <input type="hidden" name="projectId" value={project.id} />
                 <input type="hidden" name="scenarioId" value={scenario.id} />
-                <button type="submit">Çalıştırma başlat</button>
+                <button type="submit">Start run</button>
               </form>
             )}
           </div>
-          {scenario.steps.length === 0 ? <p className="empty">Adım yok. Adımsız test çalıştırılamaz.</p> : (
+          {scenario.steps.length === 0 ? <p className="empty">No steps. A test without steps cannot be run.</p> : (
             <ol className="list">
               {scenario.steps.map((step, index) => (
                 <li key={step.id}>
                   <div>
-                    <p className="eyebrow">Adım {step.position}</p>
+                    <p className="eyebrow">Step {step.position}</p>
                     {archived ? (
                       <>
                         <p>{step.instruction}</p>
-                        <p className="meta">Beklenen: {step.expectedResult}</p>
+                        <p className="meta">Expected: {step.expectedResult}</p>
                       </>
                     ) : (
-                      <StepForm action={updateStepAction} projectId={project.id} scenarioId={scenario.id} step={step} submitLabel="Adımı kaydet" />
+                      <StepForm action={updateStepAction} projectId={project.id} scenarioId={scenario.id} step={step} submitLabel="Save step" />
                     )}
                   </div>
                   {archived ? null : (
                     <div className="row-actions">
-                      <form action={moveStepAction}><input type="hidden" name="projectId" value={project.id} /><input type="hidden" name="scenarioId" value={scenario.id} /><input type="hidden" name="stepId" value={step.id} /><input type="hidden" name="direction" value="up" /><button className="small secondary" type="submit" disabled={index === 0}>Yukarı</button></form>
-                      <form action={moveStepAction}><input type="hidden" name="projectId" value={project.id} /><input type="hidden" name="scenarioId" value={scenario.id} /><input type="hidden" name="stepId" value={step.id} /><input type="hidden" name="direction" value="down" /><button className="small secondary" type="submit" disabled={index === scenario.steps.length - 1}>Aşağı</button></form>
-                      <form action={deleteStepAction}><input type="hidden" name="projectId" value={project.id} /><input type="hidden" name="scenarioId" value={scenario.id} /><input type="hidden" name="stepId" value={step.id} /><button className="small danger" type="submit">Çıkar</button></form>
+                      <form action={moveStepAction}><input type="hidden" name="projectId" value={project.id} /><input type="hidden" name="scenarioId" value={scenario.id} /><input type="hidden" name="stepId" value={step.id} /><input type="hidden" name="direction" value="up" /><button className="small secondary" type="submit" disabled={index === 0}>Up</button></form>
+                      <form action={moveStepAction}><input type="hidden" name="projectId" value={project.id} /><input type="hidden" name="scenarioId" value={scenario.id} /><input type="hidden" name="stepId" value={step.id} /><input type="hidden" name="direction" value="down" /><button className="small secondary" type="submit" disabled={index === scenario.steps.length - 1}>Down</button></form>
+                      <form action={deleteStepAction}><input type="hidden" name="projectId" value={project.id} /><input type="hidden" name="scenarioId" value={scenario.id} /><input type="hidden" name="stepId" value={step.id} /><button className="small danger" type="submit">Remove</button></form>
                     </div>
                   )}
                 </li>
@@ -90,7 +90,7 @@ export default async function ScenarioPage({ params }) {
             </ol>
           )}
         </section>
-        {archived ? null : <StepForm action={addStepAction} projectId={project.id} scenarioId={scenario.id} submitLabel="Adım ekle" />}
+        {archived ? null : <StepForm action={addStepAction} projectId={project.id} scenarioId={scenario.id} submitLabel="Add step" />}
       </>
     );
   } catch (error) {

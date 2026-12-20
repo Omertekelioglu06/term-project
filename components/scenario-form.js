@@ -11,14 +11,14 @@ export function ScenarioForm({ action, projectId, requirementId, scenario, submi
       {scenario?.id ? <input type="hidden" name="scenarioId" value={scenario.id} /> : null}
       {state?.error ? <p className="alert" role="alert">{state.error}</p> : null}
       <label>
-        Senaryo başlığı
+        Scenario title
         <input name="title" required maxLength={120} defaultValue={scenario?.title ?? ""} />
       </label>
       <label>
-        Ön koşul
+        Precondition
         <textarea name="precondition" rows={2} maxLength={4000} defaultValue={scenario?.precondition ?? ""} />
       </label>
-      <button type="submit" disabled={pending}>{pending ? "Kaydediliyor…" : submitLabel}</button>
+      <button type="submit" disabled={pending}>{pending ? "Saving…" : submitLabel}</button>
     </form>
   );
 }

@@ -17,9 +17,9 @@ export function PageHeader({ eyebrow, title, lede, actions }) {
 export function DbAlert({ message }) {
   return (
     <div className="alert" role="alert">
-      <strong>Veritabanı kullanılamıyor.</strong>
+      <strong>The database is unavailable.</strong>
       <p>{message}</p>
-      <p>Kayıt yokmuş gibi davranılmaz. Hazırlık adımları README dosyasındadır.</p>
+      <p>An empty list is not shown as success. Setup steps are in the README.</p>
     </div>
   );
 }
@@ -30,21 +30,21 @@ export function PriorityBadge({ priority }) {
 
 export function formatWhen(value) {
   if (!value) return "";
-  return new Intl.DateTimeFormat("tr-TR", {
+  return new Intl.DateTimeFormat("en-GB", {
     dateStyle: "medium",
     timeStyle: "short",
   }).format(new Date(value));
 }
 
-export function ViewTabs({ view, path = "/projects", queryKey = "view", label = "Proje görünümü" }) {
+export function ViewTabs({ view, path = "/projects", queryKey = "view", label = "Project view" }) {
   function href(value) {
     if (queryKey === "view" && value === "active") return path;
     return `${path}?${queryKey}=${value}`;
   }
   const tabs = [
-    ["active", "Aktif", href("active")],
-    ["archived", "Arşiv", href("archived")],
-    ["all", "Tümü", href("all")],
+    ["active", "Active", href("active")],
+    ["archived", "Archive", href("archived")],
+    ["all", "All", href("all")],
   ];
   return (
     <nav className="tabs" aria-label={label}>

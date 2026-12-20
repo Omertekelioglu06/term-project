@@ -1,7 +1,7 @@
 import { BrandLogo } from "@/components/brand-logo";
 import { LoginForm } from "@/components/login-form";
 
-export const metadata = { title: "Giriş" };
+export const metadata = { title: "Sign in" };
 
 export default function LoginPage() {
   return (
@@ -10,11 +10,11 @@ export default function LoginPage() {
       <div className="gate-grid" />
       <div className="gate-layout">
         <section className="gate-copy">
-          <p className="eyebrow">CENG413 · proje takip sistemi</p>
+          <p className="eyebrow">CENG413 · project tracking system</p>
           <h1 className="gate-brand"><BrandLogo /> Takip</h1>
-          <p>Gereksinim, sprint ve test aynı panoda. Kapıdan sonrası kayıtların durduğu yer.</p>
+          <p>Requirements, sprints, and tests stay on one board.</p>
           <ul className="gate-pills">
-            <li>Gereksinim</li>
+            <li>Requirement</li>
             <li>Sprint</li>
             <li>Test</li>
           </ul>

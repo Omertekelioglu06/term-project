@@ -14,7 +14,7 @@ export function RequirementForm({ action, projectId, epics, requirement, epicId,
         <label>
           Epic
           <select name="epicId" required defaultValue={requirement?.epicId ?? ""}>
-            <option value="">Epic seçin</option>
+            <option value="">Select an epic</option>
             {epics.map((epic) => (
               <option key={epic.id} value={epic.id}>{epic.title}</option>
             ))}
@@ -22,18 +22,18 @@ export function RequirementForm({ action, projectId, epics, requirement, epicId,
         </label>
       )}
       <label>
-        Başlık
+        Title
         <input name="title" required maxLength={120} defaultValue={requirement?.title ?? ""} />
       </label>
       <label>
-        Açıklama
+        Description
         <textarea name="description" rows={4} maxLength={4000} defaultValue={requirement?.description ?? ""} />
       </label>
       <label>
-        Kabul kriterleri
+        Acceptance criteria
         <textarea name="acceptanceCriteria" rows={4} maxLength={4000} defaultValue={requirement?.acceptanceCriteria ?? ""} />
       </label>
-      <button type="submit" disabled={pending}>{pending ? "Kaydediliyor…" : submitLabel}</button>
+      <button type="submit" disabled={pending}>{pending ? "Saving…" : submitLabel}</button>
     </form>
   );
 }

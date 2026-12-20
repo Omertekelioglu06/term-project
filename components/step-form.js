@@ -11,14 +11,14 @@ export function StepForm({ action, projectId, scenarioId, step, submitLabel }) {
       {step?.id ? <input type="hidden" name="stepId" value={step.id} /> : null}
       {state?.error ? <p className="alert" role="alert">{state.error}</p> : null}
       <label>
-        Adım
+        Step
         <textarea name="instruction" required rows={2} maxLength={2000} defaultValue={step?.instruction ?? ""} />
       </label>
       <label>
-        Beklenen sonuç
+        Expected result
         <textarea name="expectedResult" required rows={2} maxLength={2000} defaultValue={step?.expectedResult ?? ""} />
       </label>
-      <button type="submit" disabled={pending}>{pending ? "Kaydediliyor…" : submitLabel}</button>
+      <button type="submit" disabled={pending}>{pending ? "Saving…" : submitLabel}</button>
     </form>
   );
 }

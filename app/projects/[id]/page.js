@@ -9,7 +9,7 @@ import { errorBody } from "@/lib/http";
 import { getProject, getProjectSummary } from "@/lib/projects";
 import { normalizeProjectView } from "@/lib/validation";
 
-export const metadata = { title: "Proje" };
+export const metadata = { title: "Project" };
 
 export default async function ProjectDetailPage({ params, searchParams }) {
   const { id } = await params;
@@ -29,28 +29,28 @@ export default async function ProjectDetailPage({ params, searchParams }) {
     return (
       <>
         <PageHeader
-          eyebrow={archived ? "Arşiv" : "Aktif proje"}
+          eyebrow={archived ? "Archive" : "Active project"}
           title={project.name}
-          lede={project.description || "Açıklama yok."}
+          lede={project.description || "No description."}
           actions={
             <>
               <Link className="button secondary" href={`/projects/${project.id}/requirements`}>
-                Gereksinimler
+                Requirements
               </Link>
               <Link className="button secondary" href={`/projects/${project.id}/sprints`}>
-                Sprintler
+                Sprints
               </Link>
               <Link className="button secondary" href={`/projects/${project.id}/edit`}>
-                Düzenle
+                Edit
               </Link>
               <ArchiveForm action={setProjectArchivedAction} projectId={project.id} archived={archived} />
             </>
           }
         />
-        <p className="meta">Oluşturulma: {formatWhen(project.createdAt)}</p>
+        <p className="meta">Created: {formatWhen(project.createdAt)}</p>
         <div className="metric-grid">
           <article className="metric metric-green">
-            <span>Gereksinim</span>
+            <span>Requirement</span>
             <strong>{summary.requirementCount}</strong>
           </article>
           <article className="metric metric-purple">
@@ -67,33 +67,33 @@ export default async function ProjectDetailPage({ params, searchParams }) {
           </article>
         </div>
         {archived ? (
-          <p className="note">Bu proje arşivde. Epic eklenemez ve mevcut epicler değiştirilemez. Proje adı düzenlenebilir. Kayıtlar silinmez.</p>
+          <p className="note">This project is archived. Epics cannot be added and existing epics cannot be changed. The project name can still be edited. Records are not deleted.</p>
         ) : null}
-        <ViewTabs view={epicView} path={`/projects/${project.id}`} queryKey="epics" label="Epic görünümü" />
+        <ViewTabs view={epicView} path={`/projects/${project.id}`} queryKey="epics" label="Epic view" />
         <section className="panel" id="epics">
           <div className="panel-head">
-            <h2>Epicler</h2>
+            <h2>Epics</h2>
             {archived ? null : (
               <Link className="button" href={`/projects/${project.id}/epics/new`}>
-                Yeni epic
+                New epic
               </Link>
             )}
           </div>
           {epics.length === 0 ? (
-            <p className="empty">Bu projede epic yok.</p>
+            <p className="empty">This project has no epics.</p>
           ) : (
             <ul className="list">
               {epics.map((epic) => (
                 <li key={epic.id}>
                   <div>
                     <PriorityBadge priority={epic.priority} />
-                    {epic.archivedAt ? <span className="badge archived-pill">Arşiv</span> : null}
+                    {epic.archivedAt ? <span className="badge archived-pill">Archive</span> : null}
                     <h3>{epic.title}</h3>
-                    <p>{epic.description || "Açıklama yok."}</p>
+                    <p>{epic.description || "No description."}</p>
                   </div>
                   <div className="row-actions">
-                    <Link href={`/projects/${project.id}/requirements?epic=${epic.id}`}>Gereksinimler</Link>
-                    {archived ? null : <Link href={`/projects/${project.id}/epics/${epic.id}/edit`}>Düzenle</Link>}
+                    <Link href={`/projects/${project.id}/requirements?epic=${epic.id}`}>Requirements</Link>
+                    {archived ? null : <Link href={`/projects/${project.id}/epics/${epic.id}/edit`}>Edit</Link>}
                     {archived ? null : (
                       <ArchiveForm action={setEpicArchivedAction} projectId={project.id} epicId={epic.id} archived={Boolean(epic.archivedAt)} />
                     )}

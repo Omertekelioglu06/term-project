@@ -8,7 +8,7 @@ import { listEpics } from "@/lib/epics";
 import { getProject } from "@/lib/projects";
 import { listRequirements } from "@/lib/requirements";
 
-export const metadata = { title: "Gereksinimler" };
+export const metadata = { title: "Requirements" };
 
 export default async function RequirementsPage({ params, searchParams }) {
   const { id } = await params;
@@ -21,30 +21,30 @@ export default async function RequirementsPage({ params, searchParams }) {
       <>
         <PageHeader
           eyebrow={project.name}
-          title="Gereksinimler"
-          lede="Epic ve hesaplanan duruma göre süzülür."
-          actions={project.archivedAt ? null : <Link className="button" href={`/projects/${project.id}/requirements/new${query?.epic ? `?epic=${query.epic}` : ""}`}>Yeni gereksinim</Link>}
+          title="Requirements"
+          lede="Filter by epic and calculated status."
+          actions={project.archivedAt ? null : <Link className="button" href={`/projects/${project.id}/requirements/new${query?.epic ? `?epic=${query.epic}` : ""}`}>New requirement</Link>}
         />
         <form className="cluster" method="get">
           <label>
             Epic
             <select name="epic" defaultValue={query?.epic || ""}>
-              <option value="">Tüm epicler</option>
+              <option value="">All epics</option>
               {epics.map((epic) => <option key={epic.id} value={epic.id}>{epic.title}</option>)}
             </select>
           </label>
           <label>
-            Durum
+            Status
             <select name="status" defaultValue={query?.status || ""}>
-              <option value="">Tümü</option>
+              <option value="">All</option>
               <option value="verified">Verified</option>
               <option value="failed">Failed</option>
               <option value="waiting_for_tests">Waiting for tests</option>
             </select>
           </label>
-          <button type="submit">Filtrele</button>
+          <button type="submit">Filter</button>
         </form>
-        {requirements.length === 0 ? <p className="empty">Bu filtrede gereksinim yok.</p> : (
+        {requirements.length === 0 ? <p className="empty">No requirements match this filter.</p> : (
           <div className="card-grid">
             {requirements.map((requirement) => (
               <Link className="card" key={requirement.id} href={`/projects/${project.id}/requirements/${requirement.id}`}>

@@ -7,7 +7,7 @@ import { errorBody } from "@/lib/http";
 import { getProject } from "@/lib/projects";
 import { listSprints } from "@/lib/sprints";
 
-export const metadata = { title: "Sprintler" };
+export const metadata = { title: "Sprints" };
 
 export default async function SprintsPage({ params }) {
   const { id } = await params;
@@ -18,17 +18,17 @@ export default async function SprintsPage({ params }) {
       <>
         <PageHeader
           eyebrow={project.name}
-          title="Sprintler"
-          actions={project.archivedAt ? null : <Link className="button" href={`/projects/${project.id}/sprints/new`}>Yeni sprint</Link>}
+          title="Sprints"
+          actions={project.archivedAt ? null : <Link className="button" href={`/projects/${project.id}/sprints/new`}>New sprint</Link>}
         />
-        {sprints.length === 0 ? <p className="empty">Sprint yok.</p> : (
+        {sprints.length === 0 ? <p className="empty">No sprints yet.</p> : (
           <div className="card-grid">
             {sprints.map((sprint) => (
               <Link className="card" key={sprint.id} href={`/projects/${project.id}/sprints/${sprint.id}`}>
                 <StatusBadge status={sprint.status} />
                 <h2>{sprint.name}</h2>
                 <p className="meta">{sprint.startsOn} – {sprint.endsOn}</p>
-                <p>{sprint.goal || "Hedef yok."}</p>
+                <p>{sprint.goal || "No goal."}</p>
               </Link>
             ))}
           </div>

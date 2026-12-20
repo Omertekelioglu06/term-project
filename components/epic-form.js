@@ -16,17 +16,17 @@ export function EpicForm({ action, projectId, epic, submitLabel }) {
         </p>
       ) : null}
       <label>
-        Epic başlığı
+        Epic title
         <input name="title" required maxLength={120} defaultValue={epic?.title ?? ""} />
         {state?.details?.title ? <span className="field-error">{state.details.title}</span> : null}
       </label>
       <label>
-        Açıklama
+        Description
         <textarea name="description" rows={5} maxLength={4000} defaultValue={epic?.description ?? ""} />
         {state?.details?.description ? <span className="field-error">{state.details.description}</span> : null}
       </label>
       <label>
-        Öncelik
+        Priority
         <select name="priority" required defaultValue={epic?.priority ?? "medium"}>
           {PRIORITIES.map((priority) => (
             <option key={priority} value={priority}>
@@ -37,7 +37,7 @@ export function EpicForm({ action, projectId, epic, submitLabel }) {
         {state?.details?.priority ? <span className="field-error">{state.details.priority}</span> : null}
       </label>
       <button type="submit" disabled={pending}>
-        {pending ? "Kaydediliyor…" : submitLabel}
+        {pending ? "Saving…" : submitLabel}
       </button>
     </form>
   );

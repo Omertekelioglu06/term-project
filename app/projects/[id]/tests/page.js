@@ -7,7 +7,7 @@ import { errorBody } from "@/lib/http";
 import { getProject } from "@/lib/projects";
 import { listRequirements } from "@/lib/requirements";
 
-export const metadata = { title: "Testler" };
+export const metadata = { title: "Tests" };
 
 export default async function TestsPage({ params }) {
   const { id } = await params;
@@ -22,8 +22,8 @@ export default async function TestsPage({ params }) {
     })));
     return (
       <>
-        <PageHeader eyebrow={project.name} title="Testler" lede="Bu projedeki senaryolar ve güncel sonuçları." />
-        {tests.length === 0 ? <p className="empty">Bu projede test yok.</p> : (
+        <PageHeader eyebrow={project.name} title="Tests" lede="Scenarios in this project and their current results." />
+        {tests.length === 0 ? <p className="empty">This project has no tests.</p> : (
           <div className="card-grid">
             {tests.map((test) => (
               <Link className="card" key={test.id} href={`/projects/${project.id}/scenarios/${test.id}`}>

@@ -6,7 +6,7 @@ import { AppError } from "@/lib/errors";
 import { errorBody } from "@/lib/http";
 import { getProject } from "@/lib/projects";
 
-export const metadata = { title: "Projeyi düzenle" };
+export const metadata = { title: "Edit project" };
 
 export default async function EditProjectPage({ params }) {
   const { id } = await params;
@@ -14,8 +14,8 @@ export default async function EditProjectPage({ params }) {
     const project = await getProject(id);
     return (
       <>
-        <PageHeader title="Projeyi düzenle" lede={project.archivedAt ? "Arşivdeki projenin adı değiştirilebilir." : "Ad ve açıklama güncellenir."} />
-        <ProjectForm action={updateProjectAction} project={project} submitLabel="Değişiklikleri kaydet" />
+        <PageHeader title="Edit project" lede={project.archivedAt ? "The name of an archived project can still be changed." : "Name and description are updated."} />
+        <ProjectForm action={updateProjectAction} project={project} submitLabel="Save changes" />
       </>
     );
   } catch (error) {
