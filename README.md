@@ -9,7 +9,7 @@ Gereksinim, sprint ve test takibi. Proje ve epic yönetimi, gereksinim, kabul kr
 
 Sayfalar giriş ister. `/login`, `/healthz`, `/readyz`, `/api/health` ve `/api/ready` açıktır. Kullanıcı adı, şifre ve oturum anahtarı ortam değişkenindedir; depoya yazılmaz. Üçünden biri yoksa giriş kapalı kalır. Oturum çerezi 12 saat geçerlidir.
 
-Çalıştırma adımında sonuç Passed veya Failed ise **Açıklama** zorunludur. Not Run açıklamasız kalabilir. Açıklama yalnızca çalıştırma sayfasındadır.
+Çalıştırma adımında sonuç Passed veya Failed ise **Açıklama** zorunludur. Not Run açıklamasız kalabilir. Açıklama yalnızca çalıştırma sayfasındadır. Sonuçlar kaydedilince sayfa senaryodaki geçmiş çalıştırma listesine döner.
 
 ## Bilgisayarı yeniden açınca
 
