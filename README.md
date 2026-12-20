@@ -117,9 +117,9 @@ npm.cmd test
 
 Yayın adresi: [https://ceng413-230212018.okan-uni.atptech.services](https://ceng413-230212018.okan-uni.atptech.services)
 
-Servis `ceng413-230212018-web`. PostgreSQL ve Redis platform bileşenlerinden `DATABASE_URL` ve `REDIS_URL` olarak bağlanır; bu adresler repoya yazılmaz. `MIGRATE_ON_START=true` yalnızca uygulanmamış migration dosyalarını çalıştırır. Çalışan sürüm `20261217.4`, imaj commit'i [`0e82237`](https://github.com/Omertekelioglu06/term-project/commit/0e8223779eb6f8217148886d25888ccdb8684e7b). Sayfalar giriş ister. Kullanıcı adı, şifre ve oturum anahtarı VibeHub'da gizli ortam değişkenidir; repoda yoktur. `/healthz`, `/readyz`, `/api/health` ve `/api/ready` açık kalır. Giriş bilgisi sunumda proje sahiplerinden alınır.
+Servis `ceng413-230212018-web`. PostgreSQL ve Redis platform bileşenlerinden `DATABASE_URL` ve `REDIS_URL` olarak bağlanır; bu adresler repoya yazılmaz. `MIGRATE_ON_START=true` yalnızca uygulanmamış migration dosyalarını çalıştırır. Çalışan sürüm `20261220.5`, imaj commit'i [`48c0f9e`](https://github.com/Omertekelioglu06/term-project/commit/48c0f9e0e71162514a2c524da0214c9357e15e7a). Sayfalar giriş ister. Kullanıcı adı, şifre ve oturum anahtarı VibeHub'da gizli ortam değişkenidir; repoda yoktur. `/healthz`, `/readyz`, `/api/health` ve `/api/ready` açık kalır. Giriş bilgisi sunumda proje sahiplerinden alınır.
 
-Bu README güncellemesi imajı değiştirmez. Çalışan imaj `0e82237` commit'inden üretilmiştir.
+Bu README güncellemesi imajı değiştirmez. Çalışan imaj `48c0f9e` commit'inden üretilmiştir.
 
 ## Docker imajı
 
