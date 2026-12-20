@@ -22,7 +22,10 @@ CENG413 dönem projesi için gereksinim, sprint ve test takip uygulaması. Küt�
 - Passed veya Failed adımda Açıklama zorunludur. Not Run açıklamasız kalabilir. Açıklama yalnızca çalıştırma sayfasındadır.
 - Passed, beklenen sonuç gerçekleşince yazılır. Red beklenen sonuçsa işlem reddedilse de Passed olur. Failed, beklenen sonuç gerçekleşmeyince yazılır.
 - Çalıştırma, testin ve adımların o andaki kopyasını saklar.
-- Sonuçlar kaydedilince sayfa, o senaryonun geçmiş çalıştırmalarının listesine döner.
+- Sonuçlar kaydedilince sayfa, o senaryonun geçmiş çalıştırmalarının listesine döner. Senaryo sayfasında geçmiş çalıştırmalar üstte, senaryo ve adımlar altındadır.
+- Giriş kartının başlığı Üye girişi, üst yazı proje takip sistemidir. Şifreyi göster seçeneği vardır.
+- Sol menü proje içinde proje, epic, gereksinim, test ve sprint sayfalarına gider. Proje içindeki testlerin ayrı listesi vardır.
+- Açılışta Ne yapmak istiyorsun kutusu seçilen veya yazılan işe göre ilgili adrese gider.
 - Sprint panosu gereksinimi, epic'ini, hesaplanan durumunu ve test özetini gösterir. Verified, Failed ve Waiting for tests sayılır.
 - Proje özeti ve sprint panosu Redis'te 30 saniye önbelleğe alınır. Commit sonrası bu anahtarlar silinir. Redis yoksa PostgreSQL okunur.
 

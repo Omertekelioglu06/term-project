@@ -5,7 +5,7 @@
 - 230212018 Ömer Yiğit Tekelioğlu
 - 260212330 Atilla Gel
 
-Tek Next.js uygulaması. Sayfalar `app/`, form eylemleri `lib/actions.js` ve `lib/tracking-actions.js`, kayıt kuralları `lib/*.js`, şema `db/migrations`.
+Tek Next.js uygulaması. Sayfalar `app/`, form eylemleri `lib/actions.js` ve `lib/tracking-actions.js`, kayıt kuralları `lib/*.js`, şema `db/migrations`. Proje test listesi `app/projects/[id]/tests/page.js` içindedir. Sol menü ve yönlendirme kutusu `components/side-nav.js` ile `components/guide-box.js` içindedir.
 
 Kalıcı veri PostgreSQL'dedir. Redis proje özeti ve sprint panosunu 30 saniye tutar. Anahtarlar `lib/cache.js` içindedir. Yazma işlemi commit olduktan sonra `lib/invalidate.js` ilgili anahtarları siler. Redis kapalıysa okuma PostgreSQL'e döner ve yazma devam eder. `/readyz` yalnızca PostgreSQL'e bakar.
 

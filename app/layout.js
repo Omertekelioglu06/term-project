@@ -1,5 +1,8 @@
 import Link from "next/link";
 import { Urbanist } from "next/font/google";
+import { BrandLogo } from "@/components/brand-logo";
+import { GuideBox } from "@/components/guide-box";
+import { SideNav } from "@/components/side-nav";
 import { logoutAction } from "@/lib/auth-actions";
 import { migrateOnStart } from "@/lib/db.js";
 import "./globals.css";
@@ -24,17 +27,16 @@ export default async function RootLayout({ children }) {
         <div className="app-frame">
           <aside className="sidebar">
             <Link className="brand" href="/projects">
-              <span className="brand-mark" aria-hidden="true" />
+              <BrandLogo />
               Takip
             </Link>
-            <nav className="side-nav" aria-label="Ana menü">
-              <Link href="/projects">Projeler</Link>
-            </nav>
+            <SideNav />
             <form action={logoutAction}>
               <button className="secondary" type="submit">Çıkış</button>
             </form>
           </aside>
           <main className="shell">{children}</main>
+          <GuideBox />
         </div>
       </body>
     </html>

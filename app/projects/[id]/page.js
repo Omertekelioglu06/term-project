@@ -70,7 +70,7 @@ export default async function ProjectDetailPage({ params, searchParams }) {
           <p className="note">Bu proje arşivde. Epic eklenemez ve mevcut epicler değiştirilemez. Proje adı düzenlenebilir. Kayıtlar silinmez.</p>
         ) : null}
         <ViewTabs view={epicView} path={`/projects/${project.id}`} queryKey="epics" label="Epic görünümü" />
-        <section className="panel">
+        <section className="panel" id="epics">
           <div className="panel-head">
             <h2>Epicler</h2>
             {archived ? null : (

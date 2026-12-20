@@ -57,15 +57,12 @@ a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset:
   text-decoration: none;
 }
 
-.brand-mark {
-  width: 1.15rem;
-  height: 1.15rem;
-  border-radius: 0.38rem;
-  background: linear-gradient(145deg, #3dcc78, #1c8a4d);
-  box-shadow: inset 0 0 0 3px rgba(255, 255, 255, 0.18);
-}
+.brand-logo { width: 1.7rem; height: 1.7rem; display: block; }
+.gate-brand { display: flex; align-items: center; gap: 0.7rem; }
+.gate-copy .gate-brand .brand-logo { width: 2.4rem; height: 2.4rem; }
 
 .side-nav { display: grid; gap: 0.35rem; }
+.side-label { margin: 0 0 0.2rem; color: #bdbdb8; font-size: 0.72rem; line-height: 1.35; }
 .side-nav a {
   color: #f4f4f2;
   text-decoration: none;
@@ -73,7 +70,7 @@ a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset:
   padding: 0.7rem 0.8rem;
   background: rgba(255, 255, 255, 0.06);
 }
-.side-nav a:hover { background: rgba(255, 255, 255, 0.12); }
+.side-nav a:hover, .side-nav a.active { background: #1c8a4d; }
 
 .sidebar form { margin-top: auto; }
 .sidebar button.secondary {
@@ -115,6 +112,17 @@ h2 { font-size: 1.45rem; }
   font-weight: 600;
   text-decoration: none;
   cursor: pointer;
+  transition: transform 120ms ease, box-shadow 120ms ease, background 120ms ease, color 120ms ease;
+}
+
+.button:hover, button:hover, .tab:hover { box-shadow: 0 0 0 3px rgba(28, 138, 77, 0.35); }
+.button:active, button:active, .tab:active, .button:focus-visible, button:focus-visible, .tab:focus-visible {
+  transform: scale(0.97);
+  background: #1c8a4d;
+  border-color: #1c8a4d;
+  color: #f7fff9;
+  box-shadow: 0 0 0 4px rgba(28, 138, 77, 0.45);
+  outline: none;
 }
 
 .button.secondary, button.secondary {
@@ -305,10 +313,28 @@ button.small, .button.small { padding: 0.35rem 0.7rem; }
 .gate-card h2 { font-size: 2rem; margin-bottom: 0.4rem; }
 .gate-card .lede { margin-top: 0; }
 .gate-card button { justify-content: center; width: 100%; margin-top: 0.2rem; }
+.password-block { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.45rem; align-items: end; }
+.gate-card .password-block button { width: auto; margin: 0; }
+
+.guide { position: fixed; right: 1.1rem; bottom: 1.1rem; z-index: 20; display: grid; justify-items: end; gap: 0.7rem; }
+.guide-panel {
+  width: min(360px, calc(100vw - 2rem));
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  box-shadow: var(--shadow);
+  padding: 1rem;
+}
+.guide-panel h2 { font-size: 1.25rem; }
+.guide-actions { display: flex; flex-wrap: wrap; gap: 0.45rem; margin: 0.8rem 0; }
+.guide-form { display: grid; gap: 0.6rem; }
+.guide-toggle { box-shadow: var(--shadow); }
 
 @media (max-width: 860px) {
   .app-frame { grid-template-columns: 1fr; }
-  .sidebar { flex-direction: row; align-items: center; }
+  .sidebar { flex-direction: row; align-items: center; flex-wrap: wrap; }
+  .side-nav { display: flex; flex-wrap: wrap; }
+  .side-label { width: 100%; }
   .sidebar form { margin-top: 0; margin-left: auto; }
   .sidebar button.secondary { width: auto; }
   .metric-grid, .card-grid { grid-template-columns: 1fr 1fr; }

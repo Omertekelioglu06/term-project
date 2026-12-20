@@ -32,6 +32,23 @@ export default async function ScenarioPage({ params }) {
             </form>
           )}
         />
+        <section className="panel">
+          <h2>Geçmiş çalıştırmalar</h2>
+          {scenario.runs.length === 0 ? <p className="empty">Henüz çalıştırma yok.</p> : (
+            <ul className="list">
+              {scenario.runs.map((run) => (
+                <li key={run.id}>
+                  <div>
+                    <StatusBadge status={run.status} />
+                    <p>{run.titleSnapshot}</p>
+                    <p className="meta">{formatWhen(run.startedAt)} · gereksinim v{run.requirementVersion} · senaryo v{run.scenarioVersion}</p>
+                  </div>
+                  <Link href={`/projects/${project.id}/runs/${run.id}`}>Aç</Link>
+                </li>
+              ))}
+            </ul>
+          )}
+        </section>
         <p><Link href={`/projects/${project.id}/requirements/${scenario.requirementId}`}>{scenario.requirementTitle}</Link></p>
         {scenario.precondition ? <p className="note">Ön koşul: {scenario.precondition}</p> : null}
         {archived ? null : <ScenarioForm action={updateScenarioAction} projectId={project.id} scenario={scenario} submitLabel="Senaryoyu kaydet" />}
@@ -74,23 +91,6 @@ export default async function ScenarioPage({ params }) {
           )}
         </section>
         {archived ? null : <StepForm action={addStepAction} projectId={project.id} scenarioId={scenario.id} submitLabel="Adım ekle" />}
-        <section className="panel">
-          <h2>Geçmiş çalıştırmalar</h2>
-          {scenario.runs.length === 0 ? <p className="empty">Henüz çalıştırma yok.</p> : (
-            <ul className="list">
-              {scenario.runs.map((run) => (
-                <li key={run.id}>
-                  <div>
-                    <StatusBadge status={run.status} />
-                    <p>{run.titleSnapshot}</p>
-                    <p className="meta">{formatWhen(run.startedAt)} · gereksinim v{run.requirementVersion} · senaryo v{run.scenarioVersion}</p>
-                  </div>
-                  <Link href={`/projects/${project.id}/runs/${run.id}`}>Aç</Link>
-                </li>
-              ))}
-            </ul>
-          )}
-        </section>
       </>
     );
   } catch (error) {
