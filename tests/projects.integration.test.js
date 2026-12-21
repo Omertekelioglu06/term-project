@@ -71,6 +71,10 @@ test(
         priority: "high",
       });
       assert.equal(renamed.title, "Arşivli iş");
+      await epics.deleteEpic(created.id, added.id);
+      assert.equal((await epics.listEpics(created.id, "all")).some((epic) => epic.id === added.id), false);
+      await projects.deleteProject(created.id);
+      await assert.rejects(() => projects.getProject(created.id), (error) => error.code === "NOT_FOUND");
     } finally {
       const { closeCache } = await import("../lib/cache.js");
       await closeCache();

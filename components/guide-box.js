@@ -1,65 +1,38 @@
 "use client";
 
+import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useActionState, useState } from "react";
+import { assistantAction } from "@/lib/assistant-actions";
 
 function projectIdFrom(pathname) {
   const match = pathname.match(/^\/projects\/([0-9a-f-]{36})/i);
-  return match ? match[1] : null;
-}
-
-function destination(text, projectId) {
-  const value = text.trim().toLocaleLowerCase("en-US");
-  if (!value) return null;
-  if (value.includes("new project")) return "/projects/new";
-  if (value.includes("project")) return projectId ? `/projects/${projectId}` : "/projects";
-  if (!projectId) return "/projects";
-  if (value.includes("epic")) return `/projects/${projectId}#epics`;
-  if (value.includes("requirement")) return `/projects/${projectId}/requirements`;
-  if (value.includes("test")) return `/projects/${projectId}/tests`;
-  if (value.includes("sprint")) return `/projects/${projectId}/sprints`;
-  return null;
+  return match ? match[1] : "";
 }
 
 export function GuideBox() {
   const pathname = usePathname() || "";
   const router = useRouter();
   const [open, setOpen] = useState(false);
-  const [text, setText] = useState("");
-  const [hint, setHint] = useState("");
+  const [state, formAction, pending] = useActionState(assistantAction, {});
   const projectId = projectIdFrom(pathname);
-
-  useEffect(() => {
-    if (pathname === "/projects") setOpen(true);
-  }, [pathname]);
 
   if (pathname === "/login") return null;
 
   function go(href) {
     setOpen(false);
-    setHint("");
     router.push(href);
-  }
-
-  function submit(event) {
-    event.preventDefault();
-    const href = destination(text, projectId);
-    if (!href) {
-      setHint("Write project, epic, requirement, test, or sprint.");
-      return;
-    }
-    go(href);
   }
 
   return (
     <div className="guide">
       {open ? (
-        <section className="guide-panel" aria-label="What do you want to do">
+        <section className="guide-panel" aria-label="AI assistant">
           <div className="panel-head">
             <h2>What do you want to do?</h2>
             <button className="small secondary" type="button" onClick={() => setOpen(false)}>Close</button>
           </div>
-          <p className="lede">Pick one or type the request. The box opens that page.</p>
+          <p className="lede">Ask a question. The answer stays in this box. Shortcuts still open a page.</p>
           <div className="guide-actions">
             <button type="button" onClick={() => go("/projects")}>Projects</button>
             <button type="button" className="secondary" onClick={() => go("/projects/new")}>New project</button>
@@ -72,14 +45,17 @@ export function GuideBox() {
               </>
             ) : null}
           </div>
-          <form className="guide-form" onSubmit={submit}>
+          <form className="guide-form" action={formAction}>
+            <input type="hidden" name="projectId" value={projectId} />
             <label>
               What do you want to do
-              <input value={text} onChange={(event) => setText(event.target.value)} placeholder="sprint board" />
+              <input name="request" required maxLength={400} placeholder="Which requirements are still waiting for tests?" />
             </label>
-            <button type="submit">Go</button>
+            <button type="submit" disabled={pending}>{pending ? "Thinking…" : "Ask"}</button>
           </form>
-          {hint ? <p className="note">{hint}</p> : null}
+          {state?.error ? <p className="alert" role="alert">{state.error}</p> : null}
+          {state?.answer ? <p className="guide-answer">{state.answer}</p> : null}
+          {state?.href ? <p><Link href={state.href}>Open the matching page</Link></p> : null}
         </section>
       ) : null}
       <button className="guide-toggle" type="button" onClick={() => setOpen((value) => !value)}>

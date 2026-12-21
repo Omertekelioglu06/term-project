@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { DeleteForm } from "@/components/delete-form";
 import { ScenarioForm } from "@/components/scenario-form";
 import { StatusBadge } from "@/components/status-badge";
 import { StepForm } from "@/components/step-form";
@@ -8,7 +9,7 @@ import { AppError } from "@/lib/errors";
 import { errorBody } from "@/lib/http";
 import { getProject } from "@/lib/projects";
 import { getScenario } from "@/lib/scenarios";
-import { addStepAction, copyScenarioAction, deleteStepAction, moveStepAction, startRunAction, updateScenarioAction, updateStepAction } from "@/lib/tracking-actions";
+import { addStepAction, copyScenarioAction, deleteScenarioAction, deleteStepAction, moveStepAction, startRunAction, updateScenarioAction, updateStepAction } from "@/lib/tracking-actions";
 
 export const metadata = { title: "Test scenario" };
 
@@ -51,6 +52,15 @@ export default async function ScenarioPage({ params }) {
         </section>
         <p><Link href={`/projects/${project.id}/requirements/${scenario.requirementId}`}>{scenario.requirementTitle}</Link></p>
         {scenario.precondition ? <p className="note">Precondition: {scenario.precondition}</p> : null}
+        <section className="panel">
+          <h2>Delete test</h2>
+          <DeleteForm
+            action={deleteScenarioAction}
+            fields={{ projectId: project.id, scenarioId: scenario.id }}
+            label="Delete test"
+            warning="Delete this test and its run history"
+          />
+        </section>
         {archived ? null : <ScenarioForm action={updateScenarioAction} projectId={project.id} scenario={scenario} submitLabel="Save scenario" />}
         <section className="panel">
           <div className="panel-head">

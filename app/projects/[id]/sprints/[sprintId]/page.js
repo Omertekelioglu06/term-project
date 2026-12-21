@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { DeleteForm } from "@/components/delete-form";
 import { SprintForm } from "@/components/sprint-form";
 import { StatusBadge } from "@/components/status-badge";
 import { DbAlert, PageHeader } from "@/components/ui";
@@ -8,7 +9,7 @@ import { errorBody } from "@/lib/http";
 import { getProject } from "@/lib/projects";
 import { listRequirements } from "@/lib/requirements";
 import { getSprintBoard } from "@/lib/sprints";
-import { addSprintRequirementAction, removeSprintRequirementAction, updateSprintAction } from "@/lib/tracking-actions";
+import { addSprintRequirementAction, deleteSprintAction, removeSprintRequirementAction, updateSprintAction } from "@/lib/tracking-actions";
 
 export const metadata = { title: "Sprint board" };
 
@@ -23,6 +24,15 @@ export default async function SprintBoardPage({ params }) {
     return (
       <>
         <PageHeader eyebrow={project.name} title={board.sprint.name} lede={board.sprint.goal || "No goal."} actions={<StatusBadge status={board.sprint.status} />} />
+        <section className="panel">
+          <h2>Delete sprint</h2>
+          <DeleteForm
+            action={deleteSprintAction}
+            fields={{ projectId: project.id, sprintId: board.sprint.id }}
+            label="Delete sprint"
+            warning="Delete this sprint. Linked requirements stay in the project"
+          />
+        </section>
         <p className="meta">{board.sprint.startsOn} – {board.sprint.endsOn}. Sprint status is independent of test results. A failed test does not mark the sprint Completed or Failed.</p>
         <div className="metric-grid">
           <article className="metric metric-plain">

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { DeleteForm } from "@/components/delete-form";
 import { ScenarioForm } from "@/components/scenario-form";
 import { StatusBadge } from "@/components/status-badge";
 import { DbAlert, PageHeader } from "@/components/ui";
@@ -7,7 +8,7 @@ import { AppError } from "@/lib/errors";
 import { errorBody } from "@/lib/http";
 import { getProject } from "@/lib/projects";
 import { getRequirement } from "@/lib/requirements";
-import { createScenarioAction } from "@/lib/tracking-actions";
+import { createScenarioAction, deleteRequirementAction } from "@/lib/tracking-actions";
 
 export const metadata = { title: "Requirement" };
 
@@ -30,10 +31,19 @@ export default async function RequirementDetailPage({ params }) {
           )}
         />
         <section className="panel">
+          <h2>Delete requirement</h2>
+          <DeleteForm
+            action={deleteRequirementAction}
+            fields={{ projectId: project.id, requirementId: requirement.id }}
+            label="Delete requirement"
+            warning="Delete this requirement and its tests"
+          />
+        </section>
+        <section className="panel">
           <h2>Acceptance criteria</h2>
           <p>{requirement.acceptanceCriteria || "No acceptance criteria."}</p>
           <p className="meta">Content version {requirement.contentVersion}. Epic: {requirement.epicTitle}.</p>
-          {requirement.epicArchivedAt ? <p className="note">This epic is archived. Requirement and test content stay unchanged. Records remain.</p> : null}
+          {requirement.epicArchivedAt ? <p className="note">This epic is archived. Requirement and test content stay unchanged. Archive does not delete records. Delete is a separate action.</p> : null}
         </section>
         <section className="panel">
           <h2>Sprints</h2>

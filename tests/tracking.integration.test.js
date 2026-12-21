@@ -124,6 +124,13 @@ test(
         () => requirements.createRequirement(library.id, epic.id, { title: "Yeni", description: "", acceptanceCriteria: "" }),
         (error) => error.code === "EPIC_ARCHIVED",
       );
+      await sprints.deleteSprint(library.id, sprintId);
+      assert.equal((await requirements.getRequirement(library.id, requirementId)).sprints.length, 0);
+      const deletedRequirementId = await scenarios.deleteScenario(library.id, copyId);
+      assert.equal(deletedRequirementId, requirementId);
+      await assert.rejects(() => scenarios.getScenario(library.id, copyId), (error) => error.code === "NOT_FOUND");
+      await requirements.deleteRequirement(library.id, requirementId);
+      await assert.rejects(() => requirements.getRequirement(library.id, requirementId), (error) => error.code === "NOT_FOUND");
     } finally {
       const { closeCache } = await import("../lib/cache.js");
       await closeCache();

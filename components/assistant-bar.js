@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useActionState } from "react";
 import { assistantAction } from "@/lib/assistant-actions";
@@ -15,18 +16,20 @@ export function AssistantBar() {
   if (pathname === "/login") return null;
 
   return (
-    <section className="assistant-bar" aria-label="Assistant">
+    <section className="assistant-bar" aria-label="AI assistant">
       <div>
         <p className="eyebrow">AI assistant</p>
         <h2>What do you want to do?</h2>
-        <p className="lede">Write a request for any section. For example: add sprint, add requirement, search login.</p>
+        <p className="lede">Ask about this project, a requirement, a sprint, or a test. The answer stays on this page.</p>
       </div>
       <form action={formAction} className="assistant-form">
         <input type="hidden" name="projectId" value={projectIdFrom(pathname)} />
-        <input name="request" required maxLength={200} placeholder="add sprint" />
-        <button type="submit" disabled={pending}>{pending ? "Working…" : "Do it"}</button>
+        <input name="request" required maxLength={400} placeholder="Which requirements are still waiting for tests?" />
+        <button type="submit" disabled={pending}>{pending ? "Thinking…" : "Ask"}</button>
       </form>
       {state?.error ? <p className="alert" role="alert">{state.error}</p> : null}
+      {state?.answer ? <p className="assistant-answer">{state.answer}</p> : null}
+      {state?.href ? <p><Link href={state.href}>Open the matching page</Link></p> : null}
     </section>
   );
 }

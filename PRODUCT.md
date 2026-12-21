@@ -9,8 +9,8 @@ CENG413 dönem projesi için gereksinim, sprint ve test takip uygulaması. Küt�
 
 ## Bu sürüm
 
-- Proje oluşturulur, listelenir, düzenlenir ve arşivlenir. Aktif, arşiv ve tümü filtreleri vardır.
-- Epic bir projenin altındadır. Başlık, açıklama ve öncelik düzenlenir. Epic de arşivlenir. Aktif, arşiv ve tümü filtreleri vardır.
+- Proje oluşturulur, listelenir, düzenlenir, arşivlenir ve silinir. Aktif, arşiv ve tümü filtreleri vardır.
+- Epic bir projenin altındadır. Başlık, açıklama ve öncelik düzenlenir. Epic de arşivlenir ve silinir. Aktif, arşiv ve tümü filtreleri vardır.
 - Öncelik sırası: kritik, yüksek, orta, düşük. Seçilmezse kayıt `medium` olur.
 - Gereksinim bir epic altındadır. Başlık, açıklama ve kabul kriterleri zorunlu uzunluk kontrolünden geçer. Liste epic ve hesaplanan duruma göre süzülür.
 - Gereksinim detayında epic, bağlı sprintler ve testler görünür.
@@ -26,8 +26,8 @@ CENG413 dönem projesi için gereksinim, sprint ve test takip uygulaması. Küt�
 - Arayüz İngilizcedir. Giriş kartının başlığı Member sign in, üst yazı project tracking system. Şifreyi göster seçeneği vardır.
 - Sol menü proje seçilince epic, gereksinim, test ve sprint dallarını açar. Bir gereksinim veya onun testi açılınca o gereksinimin testleri altta görünür. Eski “Proje → …” yazısı yoktur.
 - Üstte Back, Forward ve arama vardır. Arama proje, epic, gereksinim, test ve sprint adlarında geçer.
-- Üstteki AI assistant yazılı isteği okur ve ilgili sayfayı veya oluşturma formunu açar. Örnek: add sprint. Dil modeli çağrısı yoktur; istek kelimeleri eşlenir.
-- Açılışta What do you want to do kutusu seçilen veya yazılan işe göre ilgili adrese gider.
+- Üstteki AI assistant bileşeni soruyu dil modeline gönderir ve cevabı aynı sayfada gösterir. Model yoksa eşleşen sayfanın bağlantısını verir. Silme ve ekleme işlemini kendisi yapmaz.
+- What do you want to do kutusu da aynı dil modeline sorar ve cevabı kutuda gösterir. Kısayol düğmeleri sayfa açmaya devam eder.
 - Sprint panosu gereksinimi, epic'ini, hesaplanan durumunu ve test özetini gösterir. Verified, Failed ve Waiting for tests sayılır.
 - Proje özeti ve sprint panosu Redis'te 30 saniye önbelleğe alınır. Commit sonrası bu anahtarlar silinir. Redis yoksa PostgreSQL okunur.
 
@@ -51,6 +51,7 @@ Hesap `lib/status.js` içindedir.
 
 - Proje arşivi satırı silmez. Proje adı ve açıklaması değişebilir. Epic ve alt kayıtlar değişmez.
 - Epic arşivi satırı silmez. Epic başlığı, açıklaması ve önceliği değişebilir. Altındaki gereksinim ve test içeriği değişmez.
+- Silme ayrı bir işlemdir. Onay kutusu işaretlenmeden silinmez. Proje silinince epic, gereksinim, test, sprint ve çalıştırma kayıtları da silinir. Epic silinince altındaki gereksinim ve testler silinir. Gereksinim silinince testleri silinir. Sprint silinince gereksinimler projede kalır.
 - Bir gereksinim birden fazla sprintte durabilir. Durum sprint satırına kopyalanmaz; her pano aynı güncel hesabı gösterir.
 - Sprint durumu test sonucundan bağımsızdır. Başarısız test sprinti Completed veya Failed yapmaz.
 - Aynı ada izin verilir. Bir projede birden fazla Active sprint olabilir.
@@ -62,4 +63,4 @@ Hesap `lib/status.js` içindedir.
 - Kullanıcı adı, şifre ve oturum anahtarı ortam değişkenindedir. Depoya yazılmaz.
 - Üç değişkenden biri yoksa giriş kapalı kalır. Yanlış bilgi sayfaları açmaz.
 - Oturum 12 saat sürer. Çıkış çerezi siler.
-- Rol ve kanıt dosyası yoktur. Üstteki assistant yazılı komutu sayfaya çevirir; harici dil modeli kullanmaz.
+- Rol ve kanıt dosyası yoktur. AI assistant sunucuda VibeHub dil modeli anahtarını kullanır. Anahtar tarayıcıya verilmez.

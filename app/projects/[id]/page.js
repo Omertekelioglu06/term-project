@@ -1,8 +1,9 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArchiveForm } from "@/components/archive-form";
+import { DeleteForm } from "@/components/delete-form";
 import { DbAlert, PageHeader, PriorityBadge, ViewTabs, formatWhen } from "@/components/ui";
-import { setEpicArchivedAction, setProjectArchivedAction } from "@/lib/actions";
+import { deleteEpicAction, deleteProjectAction, setEpicArchivedAction, setProjectArchivedAction } from "@/lib/actions";
 import { listEpics } from "@/lib/epics";
 import { AppError } from "@/lib/errors";
 import { errorBody } from "@/lib/http";
@@ -47,6 +48,15 @@ export default async function ProjectDetailPage({ params, searchParams }) {
             </>
           }
         />
+        <section className="panel">
+          <h2>Delete project</h2>
+          <DeleteForm
+            action={deleteProjectAction}
+            fields={{ id: project.id }}
+            label="Delete project"
+            warning="Delete this project and everything under it"
+          />
+        </section>
         <p className="meta">Created: {formatWhen(project.createdAt)}</p>
         <div className="metric-grid">
           <article className="metric metric-green">
@@ -67,7 +77,7 @@ export default async function ProjectDetailPage({ params, searchParams }) {
           </article>
         </div>
         {archived ? (
-          <p className="note">This project is archived. Epics cannot be added and existing epics cannot be changed. The project name can still be edited. Records are not deleted.</p>
+          <p className="note">This project is archived. Epics cannot be added and existing epics cannot be changed. The project name can still be edited. Archive does not delete records. Delete is a separate action.</p>
         ) : null}
         <ViewTabs view={epicView} path={`/projects/${project.id}`} queryKey="epics" label="Epic view" />
         <section className="panel" id="epics">
@@ -97,6 +107,12 @@ export default async function ProjectDetailPage({ params, searchParams }) {
                     {archived ? null : (
                       <ArchiveForm action={setEpicArchivedAction} projectId={project.id} epicId={epic.id} archived={Boolean(epic.archivedAt)} />
                     )}
+                    <DeleteForm
+                      action={deleteEpicAction}
+                      fields={{ projectId: project.id, epicId: epic.id }}
+                      label="Delete epic"
+                      warning="Delete this epic and its requirements and tests"
+                    />
                   </div>
                 </li>
               ))}
