@@ -9,7 +9,7 @@ Tek Next.js uygulaması. Sayfalar `app/`, form eylemleri `lib/actions.js` ve `li
 
 Kalıcı veri PostgreSQL'dedir. Redis proje özeti ve sprint panosunu 30 saniye tutar. Anahtarlar `lib/cache.js` içindedir. Yazma işlemi commit olduktan sonra `lib/invalidate.js` ilgili anahtarları siler. Redis kapalıysa okuma PostgreSQL'e döner ve yazma devam eder. `/readyz` yalnızca PostgreSQL'e bakar.
 
-Sayfalar oturum çerezi ister. `/login`, `/healthz`, `/readyz`, `/api/health` ve `/api/ready` açıktır. Kullanıcı adı, şifre ve oturum anahtarı ortam değişkenindedir; depoya yazılmaz. Üçünden biri yoksa giriş kapalı kalır. Oturum 12 saat sürer.
+Sayfalar oturum çerezi ister. `/login`, `/healthz`, `/readyz`, `/api/health` ve `/api/ready` açıktır. Kullanıcı adı, şifre ve oturum anahtarı ortam değişkenindedir. Oturum anahtarı depoya yazılmaz. Demo girişi README'nin ilk satırındadır. Üçünden biri yoksa giriş kapalı kalır. Oturum 12 saat sürer.
 
 Uygulama diske kalıcı dosya yazmaz. `PORT` yoksa 8080 dinler. İmaj `Dockerfile` içinde `node:22.24.0-alpine` ve `USER node` kullanır.
 

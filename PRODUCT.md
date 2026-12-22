@@ -60,7 +60,7 @@ Hesap `lib/status.js` içindedir.
 ## Giriş
 
 - Sayfalar oturum çerezi ister. `/login`, `/healthz`, `/readyz`, `/api/health` ve `/api/ready` açıktır.
-- Kullanıcı adı, şifre ve oturum anahtarı ortam değişkenindedir. Depoya yazılmaz.
+- Kullanıcı adı, şifre ve oturum anahtarı ortam değişkenindedir. Oturum anahtarı depoya yazılmaz. Demo girişi README'nin ilk satırındadır.
 - Üç değişkenden biri yoksa giriş kapalı kalır. Yanlış bilgi sayfaları açmaz.
 - Oturum 12 saat sürer. Çıkış çerezi siler.
 - Rol ve kanıt dosyası yoktur. AI assistant sunucuda VibeHub dil modeli anahtarını kullanır. Anahtar tarayıcıya verilmez.
