@@ -1,5 +1,7 @@
 # CENG413 Term Project
 
+Giriş: kullanıcı adı `ömeratilla` · şifre `2329`
+
 ## Proje sahipleri
 
 - 230212018 Ömer Yiğit Tekelioğlu
@@ -9,7 +11,7 @@ Gereksinim, sprint ve test takibi. Proje ve epic yönetimi, gereksinim, kabul kr
 
 Arayüz İngilizcedir. Sol menü proje seçilince epic, gereksinim, test ve sprint dallarını açar. Bir gereksinim veya onun testi açılınca o gereksinimin testleri altta görünür. Üstte Back, Forward, arama ve yazılı istek kutusu vardır. Arama proje, epic, gereksinim, test ve sprint adlarında geçer. Üstteki AI assistant soruyu dil modeline gönderir ve cevabı aynı sayfada gösterir. Proje, epic, gereksinim, sprint ve test silinebilir. Silmeden önce onay kutusu işaretlenir.
 
-Sayfalar giriş ister. `/login`, `/healthz`, `/readyz`, `/api/health` ve `/api/ready` açıktır. Kullanıcı adı, şifre ve oturum anahtarı ortam değişkenindedir; depoya yazılmaz. Üçünden biri yoksa giriş kapalı kalır. Oturum çerezi 12 saat geçerlidir.
+Sayfalar giriş ister. `/login`, `/healthz`, `/readyz`, `/api/health` ve `/api/ready` açıktır. Kullanıcı adı, şifre ve oturum anahtarı ortam değişkenindedir. Oturum anahtarı depoya yazılmaz. Üçünden biri yoksa giriş kapalı kalır. Oturum çerezi 12 saat geçerlidir.
 
 Çalıştırma adımında sonuç Passed veya Failed ise **Description** zorunludur. Not Run açıklamasız kalabilir. Açıklama yalnızca çalıştırma sayfasındadır. Sonuçlar kaydedilince sayfa senaryodaki geçmiş çalıştırma listesine döner.
 
@@ -117,7 +119,7 @@ npm.cmd test
 
 Yayın adresi: [https://ceng413-230212018.okan-uni.atptech.services](https://ceng413-230212018.okan-uni.atptech.services)
 
-Servis `ceng413-230212018-web`. PostgreSQL ve Redis platform bileşenlerinden `DATABASE_URL` ve `REDIS_URL` olarak bağlanır; bu adresler repoya yazılmaz. `MIGRATE_ON_START=true` yalnızca uygulanmamış migration dosyalarını çalıştırır. Çalışan sürüm `20261221.1`, imaj commit'i [`c5ee75e`](https://github.com/Omertekelioglu06/term-project/commit/c5ee75e96d4c49acc48aed820f09ce04016b0f5d). Sayfalar giriş ister. Kullanıcı adı, şifre ve oturum anahtarı VibeHub'da gizli ortam değişkenidir; repoda yoktur. `/healthz`, `/readyz`, `/api/health` ve `/api/ready` açık kalır. Giriş bilgisi sunumda proje sahiplerinden alınır. Dil modeli anahtarı da yalnızca sunucuda okunur.
+Servis `ceng413-230212018-web`. PostgreSQL ve Redis platform bileşenlerinden `DATABASE_URL` ve `REDIS_URL` olarak bağlanır; bu adresler repoya yazılmaz. `MIGRATE_ON_START=true` yalnızca uygulanmamış migration dosyalarını çalıştırır. Çalışan sürüm `20261221.1`, imaj commit'i [`c5ee75e`](https://github.com/Omertekelioglu06/term-project/commit/c5ee75e96d4c49acc48aed820f09ce04016b0f5d). Sayfalar giriş ister. Oturum anahtarı VibeHub'da gizli ortam değişkenidir; repoda yoktur. `/healthz`, `/readyz`, `/api/health` ve `/api/ready` açık kalır. Dil modeli anahtarı da yalnızca sunucuda okunur.
 
 Bu README güncellemesi imajı değiştirmez. Çalışan imaj `c5ee75e` commit'inden üretilmiştir.
 
